@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type PointerEvent } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { gsap } from 'gsap';
+import { Title } from '@/components/motion';
 import { BLOG_POSTS as POSTS } from '@/lib/posts';
 import { BlogCover } from './BlogCover';
 
@@ -39,10 +40,10 @@ export function BlogList({ bare = false }: { bare?: boolean }) {
       {bare ? <h2 id="bl-title" className="sr-only">All articles</h2> : (
         <header className="bl-head">
           <div>
-            <p className="tag">From my blog</p>
-            <h2 id="bl-title">Latest Insights <span>&amp; Articles.</span></h2>
+            <p className="tag" data-reveal="left">From my blog</p>
+            <Title id="bl-title" text="Latest Insights *& Articles.*" />
           </div>
-          <Link href="/blogs" className="text-link">View All Posts <ArrowRight size={15} /></Link>
+          <Link href="/blogs" className="text-link" data-reveal="right">View All Posts <ArrowRight size={15} /></Link>
         </header>
       )}
 
@@ -68,7 +69,7 @@ export function BlogList({ bare = false }: { bare?: boolean }) {
           );
           const className = `bl-row ${hover !== null && hover !== index ? 'is-dim' : ''}`;
           return (
-            <Link key={post.id} href={`/blogs/${post.slug}`} className={className} onPointerEnter={() => setHover(index)}>
+            <Link key={post.id} href={`/blogs/${post.slug}`} className={className} data-reveal="left" onPointerEnter={() => setHover(index)}>
               {inner}
             </Link>
           );

@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { ArrowRight, Cloud, CodeXml, Zap } from 'lucide-react';
 import { useLenis } from 'lenis/react';
+import { Title } from '@/components/motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -69,7 +70,6 @@ export function WhatIDo() {
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.timeline({ scrollTrigger: { trigger: node, start: 'top 70%', once: true } })
-        .from('.wd-head > *', { y: 30, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity,visibility' })
         .from('.wd-core', { scale: 0.85, autoAlpha: 0, duration: 1.2, ease: 'expo.out', clearProps: 'transform,opacity,visibility' }, 0.1)
         .from('.wd-step', { x: -40, autoAlpha: 0, duration: 0.8, stagger: 0.1, ease: 'expo.out', clearProps: 'transform,opacity,visibility' }, 0.3);
     });
@@ -93,11 +93,8 @@ export function WhatIDo() {
         <div className="wd-inner">
           <div className="wd-text">
             <div className="wd-head">
-              <p className="tag">What I do</p>
-              <h2 id="wd-title">
-                <span>Turning Ideas Into</span>
-                <span className="wd-hot">Real Products.</span>
-              </h2>
+              <p className="tag" data-reveal="left">What I do</p>
+              <Title id="wd-title" text={'Turning Ideas Into\n*Real Products.*'} />
             </div>
 
             <ol className="wd-steps">

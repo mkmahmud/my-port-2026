@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Boxes, CalendarRange, Check, Exter
 import { connectDB } from "@/lib/db";
 import { DEFAULT_PROJECTS } from "@/lib/constants";
 import { EmberShell } from "@/components/home/EmberShell";
+import { Title } from '@/components/motion';
 import { SafeShot } from "@/components/home/SafeShot";
 import { BRAND_ICONS } from "@/components/home/brandIcons";
 import "@/components/home/case-study.css";
@@ -122,6 +123,9 @@ function splitFeature(feature: string, index: number) {
     : { title: `Feature ${String(index + 1).padStart(2, '0')}`, text: feature };
 }
 
+// Entrance position on the first paint.
+const order = (value: number) => ({ '--order': value }) as React.CSSProperties;
+
 export default async function ProjectDetailPage({ params }: ProjectDetailProps) {
   const { slug } = await params;
   const project = await getProject(slug);
@@ -187,16 +191,16 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
         <header className="cs-hero">
           <span className="cs-glow" aria-hidden="true" />
           <div className="cs-wrap">
-            <div className="cs-crumbs">
+            <div className="cs-crumbs" data-reveal="rise" data-when="load" style={order(0)}>
               <Link href="/projects" className="cs-back"><ArrowLeft size={16} aria-hidden="true" /> All projects</Link>
               <span className="cs-kind">{isCaseStudy ? 'Case study' : 'Project'}</span>
               {categories.slice(0, 2).map((category) => <span key={category} className="cs-cat">{category}</span>)}
             </div>
 
-            <h1>{title}</h1>
-            {summary && <p className="cs-summary">{summary}</p>}
+            <h1 data-reveal="left" data-when="load">{title}</h1>
+            {summary && <p className="cs-summary" data-reveal="rise" data-when="load" style={order(2)}>{summary}</p>}
 
-            <div className="cs-actions">
+            <div className="cs-actions" data-reveal="rise" data-when="load" style={order(3)}>
               {liveLink && (
                 <a href={liveLink} target="_blank" rel="noopener noreferrer" className="hx-primary">
                   Visit Live Site <span aria-hidden="true"><ExternalLink size={15} /></span>
@@ -212,7 +216,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
               )}
             </div>
 
-            <dl className="cs-facts">
+            <dl className="cs-facts" data-reveal="rise" data-when="load" style={order(3)}>
               {facts.map(({ icon: Icon, label, value }) => (
                 <div key={label}>
                   <dt><Icon size={15} aria-hidden="true" /> {label}</dt>
@@ -223,7 +227,7 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
           </div>
 
           <div className="cs-wrap">
-            <figure className="cs-frame">
+            <figure className="cs-frame" data-reveal="flip" data-when="load" style={order(4)}>
               <div className="cs-bar" aria-hidden="true"><i /><i /><i /><span>{title}</span></div>
               <div className="cs-shot">
                 <SafeShot src={heroImage} alt={`${title} interface`} title={title} sizes="(max-width: 1280px) 100vw, 1200px" priority />
@@ -233,28 +237,28 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
         </header>
 
         {overview.length > 0 && (
-          <section className="cs-section cs-wrap cs-split cs-reveal" aria-labelledby="cs-story">
+          <section className="cs-section cs-wrap cs-split" aria-labelledby="cs-story">
             <div>
-              <p className="tag">Overview</p>
-              <h2 id="cs-story">The <span>Story.</span></h2>
+              <p className="tag" data-reveal="left">Overview</p>
+              <Title id="cs-story" text="The *Story.*" />
             </div>
-            <div className="cs-prose">
+            <div className="cs-prose" data-reveal="rise">
               {overview.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
             </div>
           </section>
         )}
 
         {features.length > 0 && (
-          <section className="cs-section cs-wrap cs-reveal" aria-labelledby="cs-features">
+          <section className="cs-section cs-wrap" aria-labelledby="cs-features">
             <div className="cs-head">
-              <p className="tag">What it does</p>
-              <h2 id="cs-features">Built Around <span>the Details.</span></h2>
+              <p className="tag" data-reveal="left">What it does</p>
+              <Title id="cs-features" text="Built Around *the Details.*" />
             </div>
             <ol className="cs-features">
               {features.map((feature, index) => {
                 const { title: name, text } = splitFeature(feature, index);
                 return (
-                  <li key={index}>
+                  <li key={index} className="lit" data-reveal="flip" data-tilt>
                     <span className="cs-num">{String(index + 1).padStart(2, '0')}</span>
                     <h3>{name}</h3>
                     <p>{text}</p>
@@ -266,20 +270,20 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
         )}
 
         {challenges.length > 0 && (
-          <section className="cs-section cs-wrap cs-reveal" aria-labelledby="cs-engineering">
+          <section className="cs-section cs-wrap" aria-labelledby="cs-engineering">
             <div className="cs-head">
-              <p className="tag">Engineering</p>
-              <h2 id="cs-engineering">Problems, <span>Solved.</span></h2>
+              <p className="tag" data-reveal="left">Engineering</p>
+              <Title id="cs-engineering" text="Problems, *Solved.*" />
             </div>
             <ol className="cs-problems">
               {challenges.map((challenge, index) => (
                 <li key={index}>
-                  <div className="cs-problem">
+                  <div className="cs-problem" data-reveal="left">
                     <p className="cs-label">Challenge {String(index + 1).padStart(2, '0')}</p>
                     <p>{challenge}</p>
                   </div>
-                  <span className="cs-link" aria-hidden="true"><ArrowRight size={18} /></span>
-                  <div className={`cs-solution ${solutions[index] ? '' : 'is-empty'}`}>
+                  <span className="cs-link" data-reveal="scale" aria-hidden="true"><ArrowRight size={18} /></span>
+                  <div className={`cs-solution ${solutions[index] ? '' : 'is-empty'}`} data-reveal="right">
                     <p className="cs-label">{solutions[index] ? <><Check size={14} aria-hidden="true" /> Approach</> : 'Approach'}</p>
                     <p>{solutions[index] ?? 'Handled as part of the build.'}</p>
                   </div>
@@ -290,12 +294,12 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
         )}
 
         {tech.length > 0 && (
-          <section className="cs-section cs-wrap cs-split cs-reveal" aria-labelledby="cs-toolkit">
+          <section className="cs-section cs-wrap cs-split" aria-labelledby="cs-toolkit">
             <div>
-              <p className="tag">Toolkit</p>
-              <h2 id="cs-toolkit">Made With <span>the Right Tools.</span></h2>
+              <p className="tag" data-reveal="left">Toolkit</p>
+              <Title id="cs-toolkit" text="Made With *the Right Tools.*" />
             </div>
-            <ul className="cs-tools">
+            <ul className="cs-tools" data-cascade>
               {tech.map((item) => {
                 const icon = toolIcon(item);
                 return (
@@ -312,24 +316,24 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
         )}
 
         {resultText && (
-          <section className="cs-section cs-wrap cs-reveal" aria-labelledby="cs-outcome">
-            <div className="cs-outcome">
-              <p className="tag">Outcome</p>
-              <h2 id="cs-outcome">Results <span>That Matter.</span></h2>
+          <section className="cs-section cs-wrap" aria-labelledby="cs-outcome">
+            <div className="cs-outcome beam" data-reveal="scale" data-loop>
+              <p className="tag" data-reveal="left">Outcome</p>
+              <Title id="cs-outcome" text="Results *That Matter.*" />
               <p className="cs-result">{resultText}</p>
             </div>
           </section>
         )}
 
         {extraShots.length > 0 && (
-          <section className="cs-section cs-wrap cs-reveal" aria-labelledby="cs-gallery">
+          <section className="cs-section cs-wrap" aria-labelledby="cs-gallery">
             <div className="cs-head">
-              <p className="tag">In the product</p>
-              <h2 id="cs-gallery">A Closer <span>Look.</span></h2>
+              <p className="tag" data-reveal="left">In the product</p>
+              <Title id="cs-gallery" text="A Closer *Look.*" />
             </div>
             <div className="cs-gallery">
               {extraShots.map((image, index) => (
-                <figure key={image} className="cs-frame cs-frame-sm">
+                <figure key={image} className="cs-frame cs-frame-sm" data-reveal="wipe">
                   <div className="cs-bar" aria-hidden="true"><i /><i /><i /><span>{title} · screen {index + 2}</span></div>
                   <div className="cs-shot">
                     <SafeShot src={image} alt={`${title} screen ${index + 2}`} title={title} sizes="(max-width: 900px) 100vw, 600px" />
@@ -343,13 +347,13 @@ export default async function ProjectDetailPage({ params }: ProjectDetailProps) 
         {(adjacent.previous || adjacent.next) && (
           <nav className="cs-section cs-wrap cs-pager" aria-label="More projects">
             {adjacent.previous ? (
-              <Link href={`/projects/${projectSlug(adjacent.previous)}`} className="cs-page">
+              <Link href={`/projects/${projectSlug(adjacent.previous)}`} className="cs-page" data-reveal="left">
                 <small><ArrowLeft size={14} aria-hidden="true" /> Previous project</small>
                 <strong>{adjacent.previous.title || adjacent.previous.projectTitle}</strong>
               </Link>
             ) : <span />}
             {adjacent.next && (
-              <Link href={`/projects/${projectSlug(adjacent.next)}`} className="cs-page is-next">
+              <Link href={`/projects/${projectSlug(adjacent.next)}`} className="cs-page is-next" data-reveal="right">
                 <small>Next project <ArrowRight size={14} aria-hidden="true" /></small>
                 <strong>{adjacent.next.title || adjacent.next.projectTitle}</strong>
               </Link>

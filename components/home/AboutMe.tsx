@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { ArrowRight, Mail, MapPin, RotateCcw } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { CountUp, Title } from '@/components/motion';
 import { BIO, EXPERIENCE, SITE_CONFIG, STATS } from '@/lib/constants';
 import { BRAND_ICONS, type BrandIconName } from './brandIcons';
 
@@ -120,17 +121,6 @@ export function AboutMe({ onAboutPage = false }: { onAboutPage?: boolean }) {
       });
       gsap.from('.ab-swing', { y: -120, rotate: -9, autoAlpha: 0, duration: 1.4, ease: 'elastic.out(1, 0.55)', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: node, start: 'top 70%', once: true } });
       ScrollTrigger.create({ trigger: '.ab-term', start: 'top 85%', once: true, onEnter: () => node.classList.add('is-typing') });
-      node.querySelectorAll<HTMLElement>('.ab-num').forEach((el) => {
-        const target = Number(el.dataset.value);
-        const counter = { value: 0 };
-        gsap.to(counter, {
-          value: target,
-          duration: 1.6,
-          ease: 'power3.out',
-          onUpdate: () => { el.textContent = `${Math.round(counter.value)}+`; },
-          scrollTrigger: { trigger: el, start: 'top 90%', once: true },
-        });
-      });
     });
     mm.add('(prefers-reduced-motion: reduce)', () => { node.classList.add('is-typing'); });
     return () => mm.revert();
@@ -156,13 +146,13 @@ export function AboutMe({ onAboutPage = false }: { onAboutPage?: boolean }) {
         <Badge />
 
         <div className="ab-story">
-          <p className="tag">About me</p>
-          <h2 id="ab-title">Hi, I&apos;m <span>Mahmudul Hasan</span></h2>
+          <p className="tag" data-reveal="left">About me</p>
+          <Title id="ab-title" text="Hi, I'm *Mahmudul Hasan*" />
           <p className="ab-bio" aria-label={BIO}>
             {words.map((word, index) => <span key={index} aria-hidden="true">{word} </span>)}
           </p>
 
-          <div className="ab-term" role="img" aria-label={`Terminal summary: ${SITE_CONFIG.name}, ${SITE_CONFIG.location}. ${current.role} at ${current.company} since ${current.startDate}. Previously ${pastRoles.map((job) => `${job.role} at ${job.company}`).join(', ')}. ${SITE_CONFIG.availabilityText}.`}>
+          <div className="ab-term" data-reveal="flip" role="img" aria-label={`Terminal summary: ${SITE_CONFIG.name}, ${SITE_CONFIG.location}. ${current.role} at ${current.company} since ${current.startDate}. Previously ${pastRoles.map((job) => `${job.role} at ${job.company}`).join(', ')}. ${SITE_CONFIG.availabilityText}.`}>
             <div className="ab-term-bar" aria-hidden="true"><i /><i /><i /><span>~/about — zsh</span></div>
             <div className="ab-term-body" aria-hidden="true">
               {lines.map((line, index) => (
@@ -177,9 +167,9 @@ export function AboutMe({ onAboutPage = false }: { onAboutPage?: boolean }) {
 
           <dl className="ab-stats">
             {stats.map((stat) => (
-              <div key={stat.label}>
+              <div key={stat.label} data-reveal="scale">
                 <dt>{stat.label}</dt>
-                <dd className="ab-num" data-value={stat.value}>{stat.value}+</dd>
+                <dd><CountUp className="ab-num" value={stat.value} suffix="+" /></dd>
               </div>
             ))}
           </dl>

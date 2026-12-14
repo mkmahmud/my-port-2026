@@ -32,7 +32,7 @@ export default function ProcessPage() {
   return (
     <>
       <EmberShell>
-        <PageHero crumb="Process" tag="How I work" title={<>From Idea <span>to Production.</span></>} sub="Every project runs like a CI/CD pipeline: planned, built, tested, and shipped in clear stages." />
+        <PageHero crumb="Process" tag="How I work" title="From Idea *to Production.*" sub="Every project runs like a CI/CD pipeline: planned, built, tested, and shipped in clear stages." />
         <ProcessPipeline />
       </EmberShell>
     </>

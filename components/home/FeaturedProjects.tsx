@@ -7,6 +7,7 @@ import { ArrowRight, ArrowUpRight, ExternalLink } from 'lucide-react';
 import { useLenis } from 'lenis/react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { Title } from '@/components/motion';
 import { useProjects } from '@/hooks/useProjects';
 import { DEFAULT_PROJECTS } from '@/lib/constants';
 import type { Project } from '@/lib/types';
@@ -160,13 +161,13 @@ export function FeaturedProjects() {
 
         <header className="fp-head">
           <div>
-            <p className="tag">Featured projects</p>
-            <h2 id="fp-title">Some of My <span>Recent Work.</span></h2>
+            <p className="tag" data-reveal="left">Featured projects</p>
+            <Title id="fp-title" text="Some of My *Recent Work.*" />
           </div>
-          <Link href="/projects" className="text-link">View All Projects <ArrowRight size={15} /></Link>
+          <Link href="/projects" className="text-link" data-reveal="right">View All Projects <ArrowRight size={15} /></Link>
         </header>
 
-        <div ref={deck} className="fp-deck" aria-busy={isLoading}>
+        <div ref={deck} className="fp-deck" data-reveal="scale" aria-busy={isLoading}>
           {cards.length === 0 && <div className="fp-card is-loading" />}
           {cards.map((card, index) => (
             <article

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Check, Pause, Play } from 'lucide-react';
+import { Title } from '@/components/motion';
 import { TESTIMONIALS } from '@/components/sections/Testimonials';
 
 const DURATION = 8; // seconds per review while auto-playing
@@ -60,16 +61,16 @@ export function TestimonialDeck() {
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
     >
-      <Image src="/images/home/ribbon.webp" alt="" fill sizes="100vw" className="tt-art" />
+      <Image src="/images/home/ribbon.webp" alt="" fill sizes="100vw" className="tt-art" data-drift />
       <span className="tt-disc" aria-hidden="true" />
       <span className="tt-glyph" aria-hidden="true">&ldquo;</span>
 
       <header className="tt-head">
-        <p className="tag">Testimonials</p>
-        <h2 id="tt-title">What Clients <span>Say.</span></h2>
+        <p className="tag" data-reveal="rise">Testimonials</p>
+        <Title id="tt-title" text="What Clients *Say.*" />
       </header>
 
-      <div className="tt-stage" onPointerDown={down} onPointerUp={up} onPointerCancel={() => { swipe.current = null; }}>
+      <div className="tt-stage" data-reveal="scale" onPointerDown={down} onPointerUp={up} onPointerCancel={() => { swipe.current = null; }}>
         <span className="tt-approved"><Check size={13} strokeWidth={3} aria-hidden="true" /> review: approved</span>
         <blockquote key={review.id} className="tt-quote" aria-live={touched ? 'polite' : 'off'}>
           {review.content.split(' ').map((word, i) => (
@@ -82,7 +83,7 @@ export function TestimonialDeck() {
         </p>
       </div>
 
-      <div className="tt-people" role="tablist" aria-label="Choose a testimonial">
+      <div className="tt-people" role="tablist" aria-label="Choose a testimonial" data-cascade>
         {TESTIMONIALS.map((item, i) => {
           const offset = i - (count - 1) / 2;
           const active = i === index;

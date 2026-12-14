@@ -1,4 +1,5 @@
 import { SKILLS } from '@/lib/constants';
+import { Title, Typed } from '@/components/motion';
 import { iconFor } from './iconFor';
 import { CONCEPT_ICONS, SKILL_ICONS } from './skillIcons';
 
@@ -10,17 +11,17 @@ export function SkillsGrid() {
   return (
     <section className="sk" aria-labelledby="sk-title">
       <div className="sk-head">
-        <p className="tag">Skills</p>
-        <h2 id="sk-title">The <span>Toolkit.</span></h2>
-        <p>{total} tools across {SKILLS.length} areas, from the interface down to the infrastructure.</p>
+        <p className="tag" data-reveal="left">Skills</p>
+        <Title id="sk-title" text="The *Toolkit.*" />
+        <p data-reveal="rise">{total} tools across {SKILLS.length} areas, from the interface down to the infrastructure.</p>
       </div>
       <ul className="sk-grid">
         {GROUPS.map((group) => (
-          <li key={group.title} className="sk-card lit">
-            <div className="sk-bar" aria-hidden="true"><i /><i /><i /><code>{group.command}</code></div>
+          <li key={group.title} className="sk-card lit" data-reveal="flip" data-tilt>
+            <div className="sk-bar" aria-hidden="true"><i /><i /><i /><code><Typed text={group.command} /></code></div>
             <div className="sk-body">
               <h3>{group.title}</h3>
-              <ul aria-label={`${group.title} skills`}>
+              <ul aria-label={`${group.title} skills`} data-cascade>
                 {group.skills.map((skill) => {
                   const icon = iconFor(skill.name) ?? SKILL_ICONS[skill.name];
                   const Concept = CONCEPT_ICONS[skill.name];

@@ -59,13 +59,13 @@ export default async function ArticlePage({ params }: ArticleProps) {
         <header className="cs-hero">
           <span className="cs-glow" aria-hidden="true" />
           <div className="cs-wrap">
-            <div className="cs-crumbs">
+            <div className="cs-crumbs" data-reveal="rise" data-when="load">
               <Link href="/blogs" className="cs-back"><ArrowLeft size={16} aria-hidden="true" /> All articles</Link>
               <span className="cs-cat">{post.category}</span>
             </div>
-            <h1>{post.title}</h1>
-            <p className="cs-summary">{post.excerpt}</p>
-            <ul className="ar-meta">
+            <h1 data-reveal="left" data-when="load">{post.title}</h1>
+            <p className="cs-summary" data-reveal="rise" data-when="load">{post.excerpt}</p>
+            <ul className="ar-meta" data-cascade data-when="load">
               <li><UserRound size={15} aria-hidden="true" /> {post.author}</li>
               <li><CalendarDays size={15} aria-hidden="true" /> {post.date}</li>
               <li><Clock size={15} aria-hidden="true" /> {post.readTime}</li>
@@ -74,7 +74,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
         </header>
 
         <div className="cs-wrap ar-grid">
-          <div className="ar-cover"><BlogCover index={index % 4} /></div>
+          <div className="ar-cover" data-reveal="wipe"><BlogCover index={index % 4} /></div>
           <div className="ar-body">
             {post.content.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             <Link href="/contact" className="text-link">Talk to me about this <ArrowRight size={15} /></Link>
@@ -83,13 +83,13 @@ export default async function ArticlePage({ params }: ArticleProps) {
 
         <nav className="cs-section cs-wrap cs-pager" aria-label="More articles">
           {previous ? (
-            <Link href={`/blogs/${previous.slug}`} className="cs-page">
+            <Link href={`/blogs/${previous.slug}`} className="cs-page" data-reveal="left">
               <small><ArrowLeft size={14} aria-hidden="true" /> Previous</small>
               <strong>{previous.title}</strong>
             </Link>
           ) : <span />}
           {next && (
-            <Link href={`/blogs/${next.slug}`} className="cs-page is-next">
+            <Link href={`/blogs/${next.slug}`} className="cs-page is-next" data-reveal="right">
               <small>Next <ArrowRight size={14} aria-hidden="true" /></small>
               <strong>{next.title}</strong>
             </Link>

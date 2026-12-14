@@ -1,10 +1,11 @@
 'use client';
 
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, ArrowUp, Check, Copy, Mail, MapPin, Phone } from 'lucide-react';
 import { useLenis } from 'lenis/react';
+import { Magnetic, Title } from '@/components/motion';
 import { gsap } from 'gsap';
 import { SITE_CONFIG } from '@/lib/constants';
 import { usePathname } from 'next/navigation';
@@ -15,21 +16,13 @@ const PHRASE = "Let's work together";
 
 export function ClosingCta() {
   const belt = useRef<HTMLDivElement>(null);
-  const magnet = useRef<HTMLAnchorElement>(null);
   const offset = useRef(0);
   const boost = useRef(0);
-  const movers = useRef<{ x: (v: number) => void; y: (v: number) => void } | null>(null);
   const [copied, setCopied] = useState(false);
 
   useLenis((lenis) => { boost.current = gsap.utils.clamp(-12, 12, lenis.velocity * 0.3); });
 
   useEffect(() => {
-    if (magnet.current) {
-      movers.current = {
-        x: gsap.quickTo(magnet.current, 'x', { duration: 0.5, ease: 'power3.out' }),
-        y: gsap.quickTo(magnet.current, 'y', { duration: 0.5, ease: 'power3.out' }),
-      };
-    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const tick = (_: number, delta: number) => {
       const track = belt.current;
@@ -43,14 +36,6 @@ export function ClosingCta() {
     gsap.ticker.add(tick);
     return () => gsap.ticker.remove(tick);
   }, []);
-
-  const pull = (event: PointerEvent<HTMLDivElement>) => {
-    if (event.pointerType !== 'mouse' || !magnet.current || !movers.current) return;
-    const box = magnet.current.getBoundingClientRect();
-    movers.current.x((event.clientX - (box.left + box.width / 2)) * 0.35);
-    movers.current.y((event.clientY - (box.top + box.height / 2)) * 0.35);
-  };
-  const release = () => { movers.current?.x(0); movers.current?.y(0); };
 
   const copy = async () => {
     try {
@@ -66,7 +51,7 @@ export function ClosingCta() {
 
   return (
     <section className="cx" aria-labelledby="cx-title">
-      <Image src="/images/home/hero-plate.webp" alt="" fill sizes="100vw" className="cx-plate" />
+      <Image src="/images/home/hero-plate.webp" alt="" fill sizes="100vw" className="cx-plate" data-drift />
       <div className="cx-belt" aria-hidden="true">
         <div ref={belt}>
           {[...words, ...words].map((word, index) => <span key={index}>{word} <b>✦</b></span>)}
@@ -74,15 +59,15 @@ export function ClosingCta() {
       </div>
 
       <div className="cx-inner">
-        <p className="cx-status">{SITE_CONFIG.availabilityText}</p>
-        <h2 id="cx-title">Let&apos;s Build Something <span>Amazing</span> Together.</h2>
-        <p className="cx-sub">Have a product to launch, a system to scale, or a pipeline to fix? Tell me about it.</p>
-        <div className="cx-actions">
-          <div className="cx-magnet" onPointerMove={pull} onPointerLeave={release}>
-            <Link ref={magnet} href="/contact" className="cx-primary">
+        <p className="cx-status" data-reveal="scale">{SITE_CONFIG.availabilityText}</p>
+        <Title id="cx-title" text="Let's Build Something *Amazing* Together." />
+        <p className="cx-sub" data-reveal="rise">Have a product to launch, a system to scale, or a pipeline to fix? Tell me about it.</p>
+        <div className="cx-actions" data-reveal="rise">
+          <Magnetic>
+            <Link href="/contact" className="cx-primary">
               Start a Project <span aria-hidden="true"><ArrowRight size={18} /></span>
             </Link>
-          </div>
+          </Magnetic>
           <button type="button" className={`cx-copy ${copied ? 'is-copied' : ''}`} onClick={copy}>
             {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             <span>{copied ? 'Email copied' : SITE_CONFIG.email}</span>
@@ -114,13 +99,13 @@ export function HomeFooter() {
   return (
     <footer className="ft">
       <div className="ft-grid">
-        <div className="ft-brand">
+        <div className="ft-brand" data-reveal="rise">
           <BrandMark />
           <p>Full Stack &amp; DevOps Engineer building web apps, APIs, and the pipelines that ship them.</p>
           <span className="ft-available">{SITE_CONFIG.availabilityText}</span>
         </div>
 
-        <nav className="ft-col" aria-label="Footer">
+        <nav className="ft-col" data-reveal="rise" aria-label="Footer">
           <h3>Navigate</h3>
           <ul>
             {HOME_LINKS.map((link) => (
@@ -129,7 +114,7 @@ export function HomeFooter() {
           </ul>
         </nav>
 
-        <div className="ft-col">
+        <div className="ft-col" data-reveal="rise">
           <h3>Contact</h3>
           <ul>
             <li><a href={`mailto:${SITE_CONFIG.email}`}><Mail size={15} aria-hidden="true" /> {SITE_CONFIG.email}</a></li>
@@ -140,7 +125,7 @@ export function HomeFooter() {
           </ul>
         </div>
 
-        <div className="ft-col">
+        <div className="ft-col" data-reveal="rise">
           <h3>Elsewhere</h3>
           <ul className="ft-socials">
             {SOCIALS.map((social) => (
@@ -164,7 +149,9 @@ export function HomeFooter() {
         </button>
       </div>
 
-      <p className="ft-word" aria-hidden="true">Mahmudul.</p>
+      <p className="ft-word" aria-hidden="true" data-cascade>
+        {[...'Mahmudul.'].map((letter, index) => <span key={index}>{letter}</span>)}
+      </p>
     </footer>
   );
 }

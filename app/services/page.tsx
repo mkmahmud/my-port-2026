@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import { EmberShell } from '@/components/home/EmberShell';
-import { ServicesBento } from '@/components/home/ServicesBento';
+import { ServicesStack } from '@/components/home/ServicesStack';
 import { ProcessPipeline } from '@/components/home/ProcessPipeline';
 import { PricingPlans } from '@/components/home/PricingPlans';
 import { PageHero } from '@/components/home/PageHero';
 import '@/components/home/process.css';
+import '@/components/home/services.css';
 import '@/components/home/pages.css';
 
 export const metadata: Metadata = {
@@ -117,8 +118,8 @@ export default function ServicesPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <EmberShell>
-        <PageHero crumb="Services" tag="Services" title={<>What I Can <span>Build for You.</span></>} sub="Full stack products, DevOps and cloud, backend APIs, data, and AI features, delivered end to end." />
-        <ServicesBento />
+        <PageHero crumb="Services" tag="Services" title="What I Can *Build for You.*" sub="Full stack products, DevOps and cloud, backend APIs, data, and AI features, delivered end to end." />
+        <ServicesStack />
         <ProcessPipeline />
         <PricingPlans />
       </EmberShell>

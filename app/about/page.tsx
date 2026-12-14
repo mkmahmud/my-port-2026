@@ -84,7 +84,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <EmberShell>
-        <PageHero crumb="About" tag="Profile" title={<>The Engineer Behind <span>the Pipelines.</span></>} sub="Full stack and DevOps engineer from Chattogram, building, containerising, and shipping production systems end to end." />
+        <PageHero crumb="About" tag="Profile" title="The Engineer Behind *the Pipelines.*" sub="Full stack and DevOps engineer from Chattogram, building, containerising, and shipping production systems end to end." />
         <AboutMe onAboutPage />
         <SkillsGrid />
         <ExperienceTimeline />

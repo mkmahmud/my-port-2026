@@ -62,7 +62,7 @@ html:has(.ember) ::selection { background: #fc6c60; color: #190706; }
 /* Every button presses in slightly. `scale` leaves hover and magnet transforms alone. */
 .ember :is(.btn, .icon-btn, .hx-primary, .hx-secondary, .cx-primary, .cx-copy, .nav-cta, .pr-ghost, .pj-live, .cs-ghost, .ab-flip, .ft-top):active { scale: .96; }
 
-/* A coral light follows the pointer across cards. CardLight.tsx sets --mx and --my. */
+/* A coral light follows the pointer across cards. PointerEffects.tsx sets --mx and --my. */
 .lit { position: relative; isolation: isolate; }
 .lit::before { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 106, 85, .13), transparent 60%); content: ''; opacity: 0; pointer-events: none; transition: opacity .4s; }
 @media (hover: hover) {
@@ -80,15 +80,8 @@ html:has(.ember) ::selection { background: #fc6c60; color: #190706; }
 .tag::before { width: 30px; height: 2px; background: var(--coral); content: ''; }
 
 @keyframes rise { from { opacity: .01; transform: translateY(22px); } }
-@keyframes reveal { from { opacity: 0; translate: 0 28px; } }
 @keyframes pulse { 50% { opacity: .55; } }
 
-/* Set by Reveal.tsx on blocks that start below the fold */
-[data-reveal="wait"] { opacity: 0; }
-[data-reveal="in"] { animation: reveal .8s var(--ease) backwards; animation-delay: calc(var(--reveal-order, 0) * 70ms); }
-@media print { [data-reveal="wait"] { opacity: 1; } }
-
 @media (prefers-reduced-motion: reduce) {
-  [data-reveal="wait"] { opacity: 1; }
   .ember *, .ember *::before, .ember *::after { animation: none !important; transition: none !important; }
 }

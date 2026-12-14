@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ChevronRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { PageHero } from '@/components/home/PageHero';
 import { EmberShell } from '@/components/home/EmberShell';
 import { ContactForm } from '@/components/home/ContactForm';
 import { FaqSection } from '@/components/home/FaqSection';
@@ -57,26 +57,16 @@ export default function ContactPage() {
     <EmberShell cta={false}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="ct" aria-labelledby="ct-title">
-        <span className="ct-glow" aria-hidden="true" />
-        <header className="ct-head">
-          <nav className="pg-crumb" aria-label="Breadcrumb">
-            <Link href="/">Home</Link>
-            <ChevronRight size={14} aria-hidden="true" />
-            <span aria-current="page">Contact</span>
-          </nav>
-          <p className="tag">Contact</p>
-          <h1 id="ct-title">Let&apos;s Talk About Your <span>Next Project.</span></h1>
-          <p>Share a few details and I&apos;ll get back to you by email. Every message is saved and read.</p>
-        </header>
+      <PageHero crumb="Contact" tag="Contact" title="Let's Talk About Your *Next Project.*" titleId="ct-title" sub="Share a few details and I'll get back to you by email. Every message is saved and read." />
 
+      <section className="ct" aria-label="Contact form and details">
         <div className="ct-grid">
-          <div className="ct-panel">
+          <div className="ct-panel beam" data-reveal="flip" data-when="load" style={{ '--order': 5 } as React.CSSProperties} data-loop>
             <ContactForm />
           </div>
 
           <aside className="ct-side" aria-label="Other ways to reach me">
-            <ul className="ct-info">
+            <ul className="ct-info" data-cascade>
               <li>
                 <span className="ct-ico"><Mail size={18} aria-hidden="true" /></span>
                 <div><small>Email</small><a href={`mailto:${SITE_CONFIG.email}`}>{SITE_CONFIG.email}</a></div>
@@ -96,7 +86,7 @@ export default function ContactPage() {
                 <div><small>Working hours (UTC+6)</small><span>Mon – Fri · 10:00 – 20:00<br />Sat – Sun · 11:00 – 18:00</span></div>
               </li>
             </ul>
-            <div className="ct-socials">
+            <div className="ct-socials" data-reveal="right">
               <small>Elsewhere</small>
               <div>
                 {SOCIALS.map((social) => (

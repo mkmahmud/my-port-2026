@@ -1,12 +1,11 @@
 /* Project case study in the ember system */
 .cs { position: relative; }
 .cs-wrap { width: var(--content); margin-inline: auto; }
-.cs h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Hero */
-.cs-hero { position: relative; overflow: hidden; padding: 130px 0 clamp(48px, 6vw, 80px); isolation: isolate; }
+.cs-hero { position: relative; overflow: clip; padding: 130px 0 clamp(48px, 6vw, 80px); isolation: isolate; }
 .cs-glow { position: absolute; z-index: -1; top: 58%; left: 50%; width: min(1100px, 130vw); aspect-ratio: 1.6; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 74, 70, .22), rgba(255, 61, 154, .06) 55%, transparent); transform: translate(-50%, -50%); }
-.cs-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; animation: rise .8s var(--ease) both; }
+.cs-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .cs-back { display: inline-flex; align-items: center; gap: 8px; margin-right: 8px; color: #e3dbd9; font-size: .88rem; font-weight: 600; transition: color .25s; }
 .cs-back svg { transition: transform .3s var(--ease); }
 .cs-back:hover { color: #ff6a55; }
@@ -14,20 +13,20 @@
 .cs-kind, .cs-cat { padding: 6px 13px; border-radius: 999px; font-size: .74rem; font-weight: 600; }
 .cs-kind { background: linear-gradient(90deg, #ff6a4d, #ff4f6e); color: #2a0707; }
 .cs-cat { border: 1px solid rgba(255, 106, 85, .3); background: rgba(255, 106, 85, .07); color: #ffd9d3; }
-.cs-hero h1 { max-width: 15ch; margin-top: 26px; font-size: clamp(2.6rem, 6vw, 5.4rem); font-style: italic; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; animation: rise .9s .05s var(--ease) both; }
-.cs-summary { max-width: 62ch; margin-top: 20px; color: #e3dbd9; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.65; animation: rise .9s .1s var(--ease) both; }
-.cs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; animation: rise .9s .15s var(--ease) both; }
+.cs-hero h1 { max-width: 15ch; margin-top: 26px; font-size: clamp(2.6rem, 6vw, 5.4rem); font-style: italic; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; }
+.cs-summary { max-width: 62ch; margin-top: 20px; color: #e3dbd9; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.65; }
+.cs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; }
 .cs-ghost { display: inline-flex; min-height: var(--control); align-items: center; gap: 10px; padding: 0 24px; border: var(--outline); border-radius: 999px; color: #fff; font-weight: 600; transition: border-color .25s, color .25s; }
 .cs-ghost:hover { border-color: #ff6a55; color: #ff6a55; }
-.cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin-top: clamp(36px, 5vw, 56px); border-block: 1px solid rgba(255, 236, 232, .1); animation: rise .9s .2s var(--ease) both; }
+.cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin-top: clamp(36px, 5vw, 56px); border-block: 1px solid rgba(255, 236, 232, .1); }
 .cs-facts div { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; }
 .cs-facts div + div { border-left: 1px solid rgba(255, 236, 232, .1); }
 .cs-facts dt { display: inline-flex; align-items: center; gap: 7px; color: #ff8a76; font-size: .74rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
 .cs-facts dd { color: #f7f1ee; font-size: .98rem; font-weight: 600; line-height: 1.35; }
 
 /* Browser frame */
-.cs-frame { margin-top: clamp(36px, 5vw, 56px); overflow: hidden; border: 1px solid rgba(255, 106, 85, .4); border-radius: var(--radius-card); background: #120d10; box-shadow: 0 50px 100px -50px rgba(0, 0, 0, .95), 0 40px 120px -60px rgba(255, 79, 110, .55); animation: rise 1s .25s var(--ease) both; }
-.cs-frame-sm { margin-top: 0; border-color: rgba(255, 236, 232, .12); border-radius: var(--radius-frame); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .95); animation: none; }
+.cs-frame { margin-top: clamp(36px, 5vw, 56px); overflow: hidden; border: 1px solid rgba(255, 106, 85, .4); border-radius: var(--radius-card); background: #120d10; box-shadow: 0 50px 100px -50px rgba(0, 0, 0, .95), 0 40px 120px -60px rgba(255, 79, 110, .55); }
+.cs-frame-sm { margin-top: 0; border-color: rgba(255, 236, 232, .12); border-radius: var(--radius-frame); box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .95); }
 .cs-bar { display: flex; height: 38px; align-items: center; gap: 8px; padding: 0 16px; border-bottom: 1px solid rgba(255, 236, 232, .08); background: linear-gradient(180deg, #1d1519, #150f12); }
 .cs-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 236, 232, .18); }
 .cs-bar i:first-child { background: #ff6a55; }
@@ -46,7 +45,6 @@
 
 .cs-features { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .cs-features li { display: flex; flex-direction: column; gap: 10px; padding: 24px; border: 1px solid var(--hairline); border-radius: var(--radius-card); background: var(--surface); transition: border-color .35s, transform .45s var(--ease); box-shadow: var(--bevel); }
-.cs-features li:hover { border-color: rgba(255, 106, 85, .45); transform: translateY(-4px); }
 .cs-num { color: #ff6a55; font-size: .95rem; font-style: italic; font-weight: 700; }
 .cs-features h3 { font-size: 1.1rem; font-weight: 600; }
 .cs-features p { color: var(--muted); font-size: .92rem; line-height: 1.6; }
@@ -77,12 +75,6 @@
 .cs-page small { display: inline-flex; align-items: center; gap: 6px; color: #ff8a76; font-size: .78rem; font-weight: 600; }
 .cs-page strong { font-size: clamp(1.15rem, 2vw, 1.6rem); font-style: italic; font-weight: 700; }
 
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .cs-reveal { animation: cs-in linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
-  }
-}
-@keyframes cs-in { from { opacity: 0; transform: translateY(40px); } }
 
 @media (max-width: 860px) {
   .cs-split { grid-template-columns: 1fr; }

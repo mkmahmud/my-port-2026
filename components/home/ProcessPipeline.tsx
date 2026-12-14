@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, CodeXml, FlaskConical, MessagesSquare, Rocket } from 'lucide-react';
+import { Title } from '@/components/motion';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -64,7 +65,6 @@ export function ProcessPipeline() {
         scrub: 0.6,
         onUpdate: (self) => render(self.progress),
       });
-      gsap.from('.pp-head > *', { y: 28, autoAlpha: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', clearProps: 'transform,opacity,visibility', scrollTrigger: { trigger: node, start: 'top 75%', once: true } });
       return () => st.kill();
     });
     mm.add('(prefers-reduced-motion: reduce)', () => render(1));
@@ -79,11 +79,11 @@ export function ProcessPipeline() {
       <div className="pp-glow" aria-hidden="true" />
       <header className="pp-head">
         <div>
-          <p className="tag">My process</p>
-          <h2 id="pp-title">A Simple <span>Process.</span></h2>
-          <p className="pp-sub">From idea to impact, one stage at a time, the same way I ship code.</p>
+          <p className="tag" data-reveal="left">My process</p>
+          <Title id="pp-title" text="A Simple *Process.*" />
+          <p className="pp-sub" data-reveal="rise">From idea to impact, one stage at a time, the same way I ship code.</p>
         </div>
-        <div className={`pp-status ${done ? 'is-done' : ''}`} aria-hidden="true">
+        <div className={`pp-status ${done ? 'is-done' : ''}`} data-reveal="right" aria-hidden="true">
           <span className="pp-status-text">
             {done ? 'Pipeline passed · shipped' : reached === 0 ? 'Pipeline queued' : `Running · ${running.job}`}
           </span>
@@ -127,7 +127,7 @@ function StageCard({ index, reached, as = 'article' }: { index: number; reached:
   const active = index === reached;
   const Tag = as;
   return (
-    <Tag className={`pp-card ${passed ? 'is-passed' : ''} ${active ? 'is-active' : ''}`}>
+    <Tag className={`pp-card ${passed ? 'is-passed' : ''} ${active ? 'is-active' : ''}`} data-reveal="flip">
       <div className="pp-card-top">
         <span className="pp-icon"><Icon size={22} aria-hidden="true" /></span>
         <span className="pp-num">{String(index + 1).padStart(2, '0')}</span>

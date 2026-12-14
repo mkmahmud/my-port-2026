@@ -1,8 +1,9 @@
 'use client';
 
-import { useDeferredValue, useMemo, useState, type PointerEvent } from 'react';
+import { useDeferredValue, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowRight, ArrowUpRight, ExternalLink, Search, X } from 'lucide-react';
+import { Title } from '@/components/motion';
 import { useProjects } from '@/hooks/useProjects';
 import { DEFAULT_PROJECTS } from '@/lib/constants';
 import type { Project } from '@/lib/types';
@@ -37,14 +38,6 @@ function Tech({ name }: { name: string }) {
   );
 }
 
-function spotlight(event: PointerEvent<HTMLElement>) {
-  if (event.pointerType !== 'mouse') return;
-  const card = event.currentTarget;
-  const box = card.getBoundingClientRect();
-  card.style.setProperty('--mx', `${event.clientX - box.left}px`);
-  card.style.setProperty('--my', `${event.clientY - box.top}px`);
-}
-
 export function ProjectsIndex() {
   const { projects, isLoading } = useProjects();
   const [filter, setFilter] = useState('All');
@@ -68,7 +61,7 @@ export function ProjectsIndex() {
 
   return (
     <section className="pj" aria-label="Project list">
-      <div className="pj-tools">
+      <div className="pj-tools" data-reveal="rise" data-when="load">
         <div className="pj-search">
           <Search size={18} aria-hidden="true" />
           <label htmlFor="pj-search" className="sr-only">Search projects</label>
@@ -103,7 +96,7 @@ export function ProjectsIndex() {
       )}
 
       {featured && (
-        <article key={`f-${featured.id}-${filter}-${search}`} className="pj-hero" onPointerMove={spotlight}>
+        <article key={`f-${featured.id}-${filter}-${search}`} className="pj-hero lit beam" data-reveal="scale" data-loop>
           <Link href={`/projects/${featured.slug}`} className="pj-hero-shot" tabIndex={-1} aria-hidden="true">
             <div className="pj-chrome"><i /><i /><i /><span>{featured.title}</span></div>
             <div className="pj-shot">
@@ -127,9 +120,9 @@ export function ProjectsIndex() {
 
       {rest.length > 0 && (
         <ul className="pj-grid">
-          {rest.map((card, index) => (
-            <li key={`${card.id}-${filter}-${search}`} className="pj-card" style={{ '--d': index } as React.CSSProperties} onPointerMove={spotlight}>
-              <Link href={`/projects/${card.slug}`} className="pj-link">
+          {rest.map((card) => (
+            <li key={`${card.id}-${filter}-${search}`} className="pj-card" data-reveal="flip">
+              <Link href={`/projects/${card.slug}`} className="pj-link lit" data-tilt>
                 <div className="pj-shot">
                   <SafeShot src={card.image} alt={`${card.title} interface`} title={card.title} sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 400px" />
                   <span className="pj-index-float">{position(card)}</span>
@@ -147,9 +140,9 @@ export function ProjectsIndex() {
         </ul>
       )}
 
-      <aside className="pj-cta">
+      <aside className="pj-cta beam" data-reveal="scale" data-loop>
         <div>
-          <h2>Have a project <span>in mind?</span></h2>
+          <Title text="Have a project *in mind?*" />
           <p>Tell me what you&apos;re building. I&apos;ll reply with how I&apos;d approach it.</p>
         </div>
         <Link href="/contact" className="hx-primary">Start a project <span aria-hidden="true"><ArrowRight size={15} /></span></Link>

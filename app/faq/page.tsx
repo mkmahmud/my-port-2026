@@ -105,7 +105,7 @@ export default function FAQPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <EmberShell>
-        <PageHero crumb="FAQ" tag="FAQ" title={<>Questions, <span>Answered.</span></>} sub="Everything people usually ask before we start working together. Search, or just scroll." />
+        <PageHero crumb="FAQ" tag="FAQ" title="Questions, *Answered.*" sub="Everything people usually ask before we start working together. Search, or just scroll." />
         <FaqSection bare />
       </EmberShell>
     </>

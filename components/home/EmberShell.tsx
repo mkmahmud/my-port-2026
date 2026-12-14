@@ -2,9 +2,9 @@ import type { ReactNode } from 'react';
 import { Kaushan_Script, Poppins } from 'next/font/google';
 import { HomeNav } from './HomeNav';
 import { ClosingCta, HomeFooter } from './Closing';
-import { CardLight } from './CardLight';
-import { Reveal } from './Reveal';
+import { MotionEngine, PageCurtain, PointerEffects } from '@/components/motion';
 import './home.css';
+import '@/components/motion/motion.css';
 import './nav.css';
 import './closing.css';
 
@@ -28,14 +28,15 @@ const kaushan = Kaushan_Script({
 export function EmberShell({ children, cta = true }: { children: ReactNode; cta?: boolean }) {
   return (
     <div className={`ember ${poppins.variable} ${kaushan.variable}`}>
+      <PageCurtain />
       <HomeNav />
       <main>
         {children}
         {cta && <ClosingCta />}
       </main>
       <HomeFooter />
-      <Reveal />
-      <CardLight />
+      <MotionEngine />
+      <PointerEffects />
     </div>
   );
 }

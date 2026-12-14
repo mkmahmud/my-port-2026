@@ -7,7 +7,6 @@
 .fp-head { display: flex; width: var(--content); align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 auto; }
 .fp-head > div { display: flex; flex-direction: column; gap: 14px; }
 .fp h2 { font-family: var(--font-title), cursive; font-style: normal; font-weight: 400; letter-spacing: 0; font-size: var(--title-section); }
-.fp h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Shared card anatomy */
 .fp-frame { --tx: 0deg; --ty: 0deg; overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-frame); background: #120d10; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .95); transform: rotateY(var(--tx)) rotateX(var(--ty)); transition: transform .5s var(--ease), border-color .4s, box-shadow .4s; }

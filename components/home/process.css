@@ -3,7 +3,6 @@
 .pp-glow { position: absolute; z-index: -1; top: 58%; left: 50%; width: min(1100px, 130vw); aspect-ratio: 2.6; background: radial-gradient(closest-side, rgba(255, 74, 70, .14), rgba(255, 61, 154, .04) 55%, transparent); transform: translate(-50%, -50%); }
 .pp-head { display: flex; width: var(--content); align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 auto clamp(28px, 4vw, 48px); }
 .pp-head > div:first-child { display: flex; flex-direction: column; gap: 14px; }
-.pp h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pp-sub { max-width: 40ch; color: var(--muted); font-size: 1rem; line-height: 1.6; }
 
 .pp-status { display: inline-flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border: 1px solid var(--hairline); border-radius: 999px; background: rgba(16, 12, 14, .9); font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: .8rem; white-space: nowrap; }

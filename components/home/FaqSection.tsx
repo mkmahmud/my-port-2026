@@ -3,6 +3,7 @@
 import { Fragment, useId, useMemo, useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, MessageCircleQuestion, Plus, Search, X } from 'lucide-react';
+import { Title } from '@/components/motion';
 import { FAQS } from '@/components/sections/FAQ';
 
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -32,13 +33,13 @@ export function FaqSection({ bare = false }: { bare?: boolean }) {
       <aside className="fx-side">
         {!bare && (
           <>
-            <p className="tag">FAQ</p>
-            <h2 id="fx-title">Good <span>Questions.</span></h2>
+            <p className="tag" data-reveal="left">FAQ</p>
+            <Title id="fx-title" text="Good *Questions.*" />
           </>
         )}
-        <p className="fx-sub">Straight answers about how I work, what I build, and how we can start.</p>
+        <p className="fx-sub" data-reveal="rise">Straight answers about how I work, what I build, and how we can start.</p>
 
-        <div className="fx-search">
+        <div className="fx-search" data-reveal="rise">
           <Search size={18} aria-hidden="true" />
           <label htmlFor={searchId} className="sr-only">Search questions</label>
           <input id={searchId} type="search" placeholder="Search questions…" value={query} onChange={(event) => setQuery(event.target.value)} />
@@ -48,7 +49,7 @@ export function FaqSection({ bare = false }: { bare?: boolean }) {
         </div>
         <p className="fx-count" aria-live="polite">{items.length} of {FAQS.length} questions</p>
 
-        <div className="fx-help">
+        <div className="fx-help" data-reveal="scale">
           <span className="fx-help-icon"><MessageCircleQuestion size={22} aria-hidden="true" /></span>
           <strong>Still have a question?</strong>
           <p>Ask me directly. I reply to every message by email.</p>
@@ -67,7 +68,7 @@ export function FaqSection({ bare = false }: { bare?: boolean }) {
           const expanded = open === item.id || Boolean(q);
           const number = String(FAQS.indexOf(item) + 1).padStart(2, '0');
           return (
-            <div key={item.id} className={`fx-item ${expanded ? 'is-open' : ''}`}>
+            <div key={item.id} className={`fx-item lit ${expanded ? 'is-open' : ''}`} data-reveal="right">
               <h3>
                 <button type="button" aria-expanded={expanded} aria-controls={`fx-a-${item.id}`} onClick={() => setOpen(open === item.id ? null : item.id)}>
                   <span className="fx-num">{number}</span>

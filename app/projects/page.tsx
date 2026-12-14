@@ -66,7 +66,7 @@ export default function ProjectsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <EmberShell>
-        <PageHero crumb="Projects" tag="Portfolio" title={<>Things I&apos;ve <span>Built.</span></>} sub="Production apps, AI systems, and platforms. Filter by type and open any project for the full case study." />
+        <PageHero crumb="Projects" tag="Portfolio" title="Things I've *Built.*" sub="Production apps, AI systems, and platforms. Filter by type and open any project for the full case study." />
         <ProjectsIndex />
       </EmberShell>
     </>

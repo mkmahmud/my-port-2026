@@ -32,7 +32,7 @@ export default function ExperiencePage() {
   return (
     <>
       <EmberShell>
-        <PageHero crumb="Experience" tag="Career" title={<>My Engineering <span>Journey.</span></>} sub="The teams I have shipped with, what I built there, and how I keep learning." />
+        <PageHero crumb="Experience" tag="Career" title="My Engineering *Journey.*" sub="The teams I have shipped with, what I built there, and how I keep learning." />
         <ExperienceTimeline />
       </EmberShell>
     </>

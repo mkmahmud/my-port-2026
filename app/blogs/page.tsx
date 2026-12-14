@@ -65,7 +65,7 @@ export default function BlogsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <EmberShell>
-        <PageHero crumb="Blog" tag="From my blog" title={<>Insights <span>&amp; Articles.</span></>} sub="Notes on DevOps, backend architecture, and shipping AI features to production." />
+        <PageHero crumb="Blog" tag="From my blog" title="Insights *& Articles.*" sub="Notes on DevOps, backend architecture, and shipping AI features to production." />
         <BlogList bare />
       </EmberShell>
     </>

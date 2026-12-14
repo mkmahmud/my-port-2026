@@ -47,16 +47,23 @@ function Shard({ size, rotate, delay, left, top }: (typeof SHARDS)[number]) {
   );
 }
 
+const depth = (value: number) => ({ '--depth': value }) as CSSProperties;
+
 export function HomeHero() {
   return (
-    <section className="hx" aria-labelledby="hero-title">
+    <section className="hx" aria-labelledby="hero-title" data-depth-root data-loop>
       <Image src="/images/home/hero-plate.webp" alt="" fill preload sizes="100vw" className="hx-plate" />
-      <span className="hx-watermark" aria-hidden="true">MH</span>
-      {SHARDS.map((shard) => <Shard key={`${shard.left}${shard.top}`} {...shard} />)}
+      <span className="hx-watermark" data-depth style={depth(-26)} aria-hidden="true">MH</span>
+      <div className="hx-layer hx-shards" data-depth style={depth(34)} aria-hidden="true">
+        {SHARDS.map((shard) => <Shard key={`${shard.left}${shard.top}`} {...shard} />)}
+      </div>
 
       <div className="hx-stage">
-        <div className="hx-orbit" aria-hidden="true" />
-        <div className="hx-disc" aria-hidden="true" />
+        <div className="hx-layer" data-depth style={depth(-14)} aria-hidden="true">
+          <div className="hx-orbit"><i /><i /></div>
+          <div className="hx-disc" />
+        </div>
+        <div className="hx-layer" data-depth style={depth(20)} aria-hidden="true">
         <svg className="hx-wires" viewBox="0 0 1000 430" aria-hidden="true">
           {CHIPS.map((chip, index) => (
             <g key={chip.name}>
@@ -69,7 +76,8 @@ export function HomeHero() {
             </g>
           ))}
         </svg>
-        <div className="hx-portrait">
+        </div>
+        <div className="hx-portrait" data-depth style={depth(9)}>
           <Image
             src="/images/home/portrait-matte.webp"
             alt="Mahmudul Hasan wearing a dark cap, glasses, and a white shirt"
@@ -78,6 +86,7 @@ export function HomeHero() {
             sizes="(max-width: 700px) 92vw, 560px"
           />
         </div>
+        <div className="hx-layer" data-depth style={depth(20)}>
         {CHIPS.map((chip, index) => (
           <span
             key={chip.name}
@@ -100,9 +109,10 @@ export function HomeHero() {
             )}
           </span>
         ))}
+        </div>
       </div>
 
-      <div className="hx-copy">
+      <div className="hx-copy" data-exit>
         <h1 id="hero-title">
           <span className="hx-line-1">I build things.</span>
           <span className="hx-line-2">

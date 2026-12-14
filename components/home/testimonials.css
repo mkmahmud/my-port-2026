@@ -1,12 +1,11 @@
 /* Testimonials: one quote on a hero-style stage, clients on a curved row */
-.tt { position: relative; display: flex; flex-direction: column; align-items: center; overflow: hidden; padding: var(--section-space) 20px; text-align: center; isolation: isolate; }
+.tt { position: relative; display: flex; flex-direction: column; align-items: center; overflow: clip; padding: var(--section-space) 20px; text-align: center; isolation: isolate; }
 .tt-art { z-index: -3; object-fit: cover; opacity: .35; }
 .tt::before { position: absolute; z-index: -2; inset: 0; background: radial-gradient(ellipse 60% 70% at 50% 50%, transparent, rgba(10, 9, 10, .95) 72%); content: ''; }
 .tt-disc { position: absolute; z-index: -1; top: 52%; left: 50%; width: min(720px, 120vw); aspect-ratio: 1; border: 1px solid rgba(255, 128, 110, .22); border-radius: 50%; background: radial-gradient(circle at 50% 50%, #0d0709 46%, #2a0a0f 70%, rgba(181, 42, 44, .35) 92%, transparent 100%); box-shadow: 0 0 120px rgba(255, 70, 80, .18); transform: translate(-50%, -50%); }
 .tt-glyph { position: absolute; z-index: -1; top: 6%; left: 50%; color: transparent; font-family: var(--font-title), cursive; font-size: clamp(16rem, 30vw, 26rem); line-height: 1; transform: translateX(-50%); -webkit-text-stroke: 1.5px rgba(255, 106, 85, .12); pointer-events: none; user-select: none; }
 
 .tt-head { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.tt h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .tt-stage { display: flex; width: min(920px, 100%); min-height: clamp(300px, 26vw, 340px); flex-direction: column; align-items: center; justify-content: center; gap: 22px; margin-top: clamp(28px, 4vw, 44px); touch-action: pan-y; user-select: none; }
 .tt-approved { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgba(53, 208, 127, .3); border-radius: 999px; background: rgba(53, 208, 127, .08); color: #4fdc94; font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: .72rem; }

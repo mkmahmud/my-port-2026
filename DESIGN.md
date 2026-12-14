@@ -31,12 +31,30 @@ Poppins sets running text, the home hero, and project names (italic, 700 to 800)
 ## Components
 - Main button: `.hx-primary`, a coral pill with a dark arrow disc. The navigation button is the 44px compact version.
 - Section label: `.tag`, a short coral line and uppercase text. A page label and the section label below it should differ.
-- Add `.lit` to a card for the coral light that follows the pointer (`CardLight.tsx`).
+- Add `.lit` to a card for the coral light that follows the pointer (`PointerEffects.tsx`).
 - The home page features only projects that have an image. Missing screenshots elsewhere use `.shot-missing`. Never stand in another project's image.
 
-## Motion
-- Easing is `--ease` everywhere.
-- The home hero plays once: disc, portrait, headline, wires, then tool chips.
-- `Reveal.tsx` raises blocks that start below the fold. Add a selector to its list to include a new block.
-- What I Do, Featured Projects, About, and Process have their own GSAP scroll scenes.
-- Animate `transform`, `translate`, `scale`, and `opacity` only. All motion stops under `prefers-reduced-motion`.
+## Motion kit (`components/motion/`)
+`EmberShell` runs the kit on every page. Sections only declare what they want, and server components can use all of it.
+
+| Use | What it does |
+|---|---|
+| `data-reveal="rise / left / right / scale / flip / wipe"` | Plays once when the block scrolls in. Blocks arriving together are staggered. |
+| `data-when="load"` with `--order` | Plays on the first paint. Use it above the fold. |
+| `data-cascade` on a list | Its children pop in one after another. |
+| `<Title text="What I *Build.*" />` | Script title that writes itself. Asterisks mark the gradient phrase, a newline breaks the line. |
+| `<Typed text="$ ls" />` | Types a command when its card is revealed. |
+| `<CountUp value={30} prefix="$" />` | Counts to a number. |
+| `<Magnetic>` | Pulls a button toward the pointer. |
+| `.lit`, `data-tilt` | Pointer light, and a card that leans toward the pointer. |
+| `data-depth-root`, `data-depth` with `--depth` | Layers that shift with the pointer. |
+| `data-drift`, `data-exit` | Parallax, and content that falls away as it leaves. |
+| `.beam` | A light that runs around the border. Keep it to one card per view. |
+| `data-loop` | Pauses endless animations inside it while off screen. |
+
+Rules:
+- Easing is `--ease`. Animate `transform`, `translate`, `scale`, `rotate`, `opacity`, and `clip-path`. The beam is the one exception.
+- Put hover lifts on `transform` or `translate` without `animation`, and do not give one element two of `data-reveal`, `data-drift`, and `data-exit`.
+- A parent that hides overflow around `data-drift` or `data-exit` must use `overflow: clip`.
+- What I Do, Featured Projects, About, and Process also have their own GSAP scroll scenes.
+- All motion stops under `prefers-reduced-motion`, and content is readable without JavaScript.

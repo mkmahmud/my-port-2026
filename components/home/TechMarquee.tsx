@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import { useLenis } from 'lenis/react';
 import { gsap } from 'gsap';
+import { Title } from '@/components/motion';
 import { BRAND_ICONS, type BrandIconName } from './brandIcons';
 
 const ROWS: BrandIconName[][] = [
@@ -58,12 +59,12 @@ export function TechMarquee() {
       onPointerLeave={() => { paused.current = false; }}
     >
       <div className="tm-head">
-        <h2 id="tm-title">Technologies I build <span>and ship with</span></h2>
+        <Title id="tm-title" text={'Technologies I build\n*and ship with*'} />
         <p>{ROWS.flat().length} tools across frontend, backend, cloud and AI.</p>
       </div>
       <div className="tm-belts">
         {ROWS.map((row, index) => (
-          <div className="tm-belt" key={index}>
+          <div className="tm-belt" data-reveal={index ? 'left' : 'right'} key={index}>
             <ul ref={(node) => { tracks.current[index] = node; }}>
               {row.map((name) => <Chip key={name} name={name} />)}
               {row.map((name) => <Chip key={`${name}-copy`} name={name} copy />)}

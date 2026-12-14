@@ -33,7 +33,7 @@ export default function SkillsPage() {
   return (
     <>
       <EmberShell>
-        <PageHero crumb="Skills" tag="Tech stack" title={<>The Tools <span>I&nbsp;Ship With.</span></>} sub="Languages, frameworks, databases, cloud, and AI tooling I use in production." />
+        <PageHero crumb="Skills" tag="Tech stack" title={'The Tools *I\u00a0Ship With.*'} sub="Languages, frameworks, databases, cloud, and AI tooling I use in production." />
         <TechMarquee />
         <SkillsGrid />
       </EmberShell>

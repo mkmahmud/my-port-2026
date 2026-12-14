@@ -1,5 +1,6 @@
 import { Award, Briefcase, Check, GraduationCap, MapPin } from 'lucide-react';
 import { CERTIFICATIONS, EDUCATION, EXPERIENCE } from '@/lib/constants';
+import { Title } from '@/components/motion';
 import { iconFor } from './iconFor';
 
 const VISIBLE = 4;
@@ -12,9 +13,9 @@ export function ExperienceTimeline() {
   return (
     <section className="ex" aria-labelledby="ex-title">
       <div className="ex-side">
-        <p className="tag">Experience</p>
-        <h2 id="ex-title">Where I&apos;ve <span>Worked.</span></h2>
-        <p>Shipping production systems for EdTech, SaaS, and enterprise teams, on site and remote.</p>
+        <p className="tag" data-reveal="left">Experience</p>
+        <Title id="ex-title" text="Where I've *Worked.*" />
+        <p data-reveal="rise">Shipping production systems for EdTech, SaaS, and enterprise teams, on site and remote.</p>
       </div>
 
       <ol className="ex-line">
@@ -22,8 +23,8 @@ export function ExperienceTimeline() {
           const more = job.achievements.length - VISIBLE;
           return (
             <li key={`${job.company}-${job.startDate}`} className={`ex-job ${job.current ? 'is-current' : ''}`}>
-              <span className="ex-node" aria-hidden="true"><Briefcase size={15} /></span>
-              <div className="ex-card lit">
+              <span className="ex-node" data-reveal="scale" aria-hidden="true"><Briefcase size={15} /></span>
+              <div className="ex-card lit" data-reveal="right">
                 <p className="ex-date">{job.startDate} — {job.endDate}{job.current && <b>Now</b>}</p>
                 <h3>{job.role} <span>@ {job.company}</span></h3>
                 <p className="ex-where"><MapPin size={14} aria-hidden="true" /> {job.location}</p>
@@ -42,7 +43,7 @@ export function ExperienceTimeline() {
                     </ul>
                   </details>
                 )}
-                <ul className="ex-stack" aria-label="Tools used">
+                <ul className="ex-stack" data-cascade aria-label="Tools used">
                   {(job.techStack ?? []).map((tool) => {
                     const icon = iconFor(tool);
                     return (
@@ -60,10 +61,10 @@ export function ExperienceTimeline() {
       </ol>
 
       <div className="ex-learn">
-        <h3 className="ex-sub">Education &amp; <span>Certifications</span></h3>
+        <Title as="h3" className="ex-sub" text="Education & *Certifications*" />
         <ul>
           {EDUCATION.map((item) => (
-            <li key={item.institution}>
+            <li key={item.institution} data-reveal="scale">
               <span className="ex-learn-icon"><GraduationCap size={20} aria-hidden="true" /></span>
               <div>
                 <strong>{item.degree}, {item.field}</strong>
@@ -73,7 +74,7 @@ export function ExperienceTimeline() {
             </li>
           ))}
           {CERTIFICATIONS.map((item) => (
-            <li key={item.title}>
+            <li key={item.title} data-reveal="scale">
               <span className="ex-learn-icon"><Award size={20} aria-hidden="true" /></span>
               <div>
                 <strong>{item.title}</strong>

@@ -2,7 +2,6 @@
 .bl { position: relative; width: var(--content); margin: auto; padding: var(--section-space) 0; }
 .bl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(24px, 3vw, 40px); }
 .bl-head > div { display: flex; flex-direction: column; gap: 14px; }
-.bl h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .bl-list { position: relative; border-top: 1px solid rgba(255, 236, 232, .1); }
 .bl-row { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr) 150px 52px; align-items: center; gap: clamp(16px, 2.5vw, 36px); padding: clamp(22px, 2.6vw, 32px) 8px; border-bottom: 1px solid rgba(255, 236, 232, .1); overflow: hidden; transition: opacity .4s; isolation: isolate; }
