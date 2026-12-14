@@ -38,7 +38,7 @@
 .ft-bar { position: relative; z-index: 1; display: flex; width: var(--content); flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin: clamp(40px, 5vw, 64px) auto 0; padding: 20px 0; border-top: 1px solid rgba(255, 236, 232, .08); color: var(--muted); font-size: .8rem; }
 .ft-clock { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: .78rem; font-variant-numeric: tabular-nums; }
 .ft-clock small { color: rgba(247, 241, 238, .4); }
-.ft-top { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid rgba(255, 236, 232, .14); border-radius: 999px; color: #f1ebe9; font-size: .8rem; font-weight: 600; cursor: pointer; transition: border-color .25s, color .25s; }
+.ft-top { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--hairline); border-radius: 999px; color: #f1ebe9; font-size: .8rem; font-weight: 600; cursor: pointer; transition: border-color .25s, color .25s; }
 .ft-top:hover { border-color: #ff6a55; color: #ff6a55; }
 .ft-top svg { transition: transform .4s var(--ease); }
 .ft-top:hover svg { transform: translateY(-3px); }

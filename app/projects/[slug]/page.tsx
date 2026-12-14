@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Boxes, CalendarRange, Check, ExternalLink, Layers3, UserRound } from "lucide-react";
 import { connectDB } from "@/lib/db";
+import { DEFAULT_PROJECTS } from "@/lib/constants";
 import { EmberShell } from "@/components/home/EmberShell";
 import { SafeShot } from "@/components/home/SafeShot";
 import { BRAND_ICONS } from "@/components/home/brandIcons";
@@ -33,12 +34,12 @@ async function getProject(slug: string) {
               slugify(candidate.slug || candidate.title || candidate.projectTitle || String(candidate._id)) === slug
           ) ?? null;
       }
-      if (project) return JSON.parse(JSON.stringify(project));
+      return project ? JSON.parse(JSON.stringify(project)) : null;
     }
   } catch {
-    return null;
+    // Fall through to the built-in list, which is what the project lists show too.
   }
-  return null;
+  return DEFAULT_PROJECTS.find((project) => project.slug === slug) ?? null;
 }
 
 async function getAdjacentProjects(slug: string) {
@@ -58,7 +59,8 @@ async function getAdjacentProjects(slug: string) {
       next: index >= 0 && index < projects.length - 1 ? projects[index + 1] : null,
     };
   } catch {
-    return { previous: null, next: null };
+    const index = DEFAULT_PROJECTS.findIndex((project) => project.slug === slug);
+    return { previous: DEFAULT_PROJECTS[index - 1] ?? null, next: index >= 0 ? DEFAULT_PROJECTS[index + 1] ?? null : null };
   }
 }
 

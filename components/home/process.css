@@ -6,7 +6,7 @@
 .pp h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pp-sub { max-width: 40ch; color: var(--muted); font-size: 1rem; line-height: 1.6; }
 
-.pp-status { display: inline-flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border: 1px solid rgba(255, 236, 232, .12); border-radius: 999px; background: rgba(16, 12, 14, .9); font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: .8rem; white-space: nowrap; }
+.pp-status { display: inline-flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border: 1px solid var(--hairline); border-radius: 999px; background: rgba(16, 12, 14, .9); font-family: var(--font-jetbrains), ui-monospace, monospace; font-size: .8rem; white-space: nowrap; }
 .pp-status-text { color: #f1ebe9; }
 .pp-status-count { padding: 3px 9px; border-radius: 999px; background: rgba(255, 106, 85, .14); color: #ff8a76; font-weight: 700; }
 .pp-status.is-done .pp-status-count { background: rgba(53, 208, 127, .14); color: #4fdc94; }
@@ -26,13 +26,13 @@
 .pp-packet { position: absolute; z-index: 2; top: 50%; left: 0; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255, 106, 85, .35), 0 0 22px 6px rgba(255, 79, 110, .85); transform: translate(-50%, -50%); opacity: calc(min(var(--pp) * 40, 1) * (1 - max(var(--pp) - .985, 0) * 66)); }
 
 /* Stage cards */
-.pp-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid rgba(255, 236, 232, .09); border-radius: 18px; background: linear-gradient(165deg, rgba(24, 17, 20, .92), rgba(12, 9, 11, .92)); opacity: .55; transform: translateY(var(--lift, 10px)); transition: opacity .6s var(--ease), transform .6s var(--ease), border-color .5s, box-shadow .5s; }
+.pp-card { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--hairline); border-radius: var(--radius-card); background: var(--surface); opacity: .55; transform: translateY(var(--lift, 10px)); transition: opacity .6s var(--ease), transform .6s var(--ease), border-color .5s, box-shadow .5s; box-shadow: var(--bevel); }
 .pp-row-bottom .pp-card { --lift: -10px; }
 .pp-card.is-passed, .pp-card.is-active { opacity: 1; transform: none; }
 .pp-card.is-active { border-color: rgba(255, 179, 64, .4); }
 .pp-card.is-passed { border-color: rgba(255, 106, 85, .4); box-shadow: 0 24px 50px -30px rgba(255, 79, 110, .55); }
 .pp-card-top { display: flex; align-items: center; justify-content: space-between; }
-.pp-icon { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(255, 106, 85, .3); border-radius: 13px; background: linear-gradient(145deg, #3a161a, #150d10); color: #ff6a55; transition: background .5s, color .5s; }
+.pp-icon { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(255, 106, 85, .3); border-radius: var(--radius-tile); background: linear-gradient(145deg, #3a161a, #150d10); color: #ff6a55; transition: background .5s, color .5s; }
 .pp-card.is-passed .pp-icon { border-color: transparent; background: linear-gradient(135deg, #ff6a4d, #ff4f6e); color: #2a0707; }
 .pp-num { color: rgba(255, 106, 85, .5); font-size: 1rem; font-style: italic; font-weight: 700; }
 .pp-card h3 { font-size: 1.08rem; font-weight: 600; }

@@ -66,7 +66,10 @@ function Shot({ card }: { card: Card }) {
 export function FeaturedProjects() {
   const { projects, isLoading } = useProjects();
   const source = projects.length > 0 ? projects : isLoading ? [] : DEFAULT_PROJECTS;
-  const cards = source.slice(0, 6).map(toCard);
+  const all = source.map(toCard);
+  // Lead with projects that have something to show; the rest stay on the Projects page.
+  const withImage = all.filter((card) => card.image);
+  const cards = (withImage.length >= 3 ? withImage : all).slice(0, 6);
 
   const section = useRef<HTMLElement>(null);
   const deck = useRef<HTMLDivElement>(null);

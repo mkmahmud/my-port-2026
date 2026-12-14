@@ -20,6 +20,8 @@ Always-dark "ember" world: near-black space, dark ridgelines, and coral light.
 | `--content` | 1240px max | Content width |
 | `--control` | 56px | Main and outline button height |
 | `--outline` | 1.5px white at 25% | Outline button border |
+| `--surface`, `--hairline`, `--bevel` | | Card fill, border, and edge light |
+| `--radius-panel` / `-card` / `-frame` / `-tile` | 28 / 22 / 18 / 14px | Large panels / cards / screenshots / icons and inputs |
 
 Use the tokens instead of setting these values in a section's own file.
 
@@ -29,7 +31,8 @@ Poppins sets running text, the home hero, and project names (italic, 700 to 800)
 ## Components
 - Main button: `.hx-primary`, a coral pill with a dark arrow disc. The navigation button is the 44px compact version.
 - Section label: `.tag`, a short coral line and uppercase text. A page label and the section label below it should differ.
-- Missing screenshots use `.shot-missing`. Never stand in another project's image.
+- Add `.lit` to a card for the coral light that follows the pointer (`CardLight.tsx`).
+- The home page features only projects that have an image. Missing screenshots elsewhere use `.shot-missing`. Never stand in another project's image.
 
 ## Motion
 - Easing is `--ease` everywhere.

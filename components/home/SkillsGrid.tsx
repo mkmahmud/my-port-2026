@@ -1,5 +1,6 @@
 import { SKILLS } from '@/lib/constants';
 import { iconFor } from './iconFor';
+import { CONCEPT_ICONS, SKILL_ICONS } from './skillIcons';
 
 // DevOps leads the toolkit; the rest keep their order.
 const GROUPS = [...SKILLS].sort((a, b) => Number(b.title.startsWith('DevOps')) - Number(a.title.startsWith('DevOps')));
@@ -15,18 +16,21 @@ export function SkillsGrid() {
       </div>
       <ul className="sk-grid">
         {GROUPS.map((group) => (
-          <li key={group.title} className="sk-card">
+          <li key={group.title} className="sk-card lit">
             <div className="sk-bar" aria-hidden="true"><i /><i /><i /><code>{group.command}</code></div>
             <div className="sk-body">
               <h3>{group.title}</h3>
               <ul aria-label={`${group.title} skills`}>
                 {group.skills.map((skill) => {
-                  const icon = iconFor(skill.name);
+                  const icon = iconFor(skill.name) ?? SKILL_ICONS[skill.name];
+                  const Concept = CONCEPT_ICONS[skill.name];
                   return (
                     <li key={skill.name}>
                       {icon
                         ? <svg width="24" height="24" viewBox="0 0 24 24" fill={icon.color} aria-hidden="true"><path d={icon.path} /></svg>
-                        : <span className="sk-dot" aria-hidden="true" />}
+                        : Concept
+                          ? <Concept size={22} color="#ff8a76" strokeWidth={1.75} aria-hidden="true" />
+                          : <span className="sk-dot" aria-hidden="true" />}
                       {skill.name}
                     </li>
                   );

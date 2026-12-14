@@ -20,6 +20,13 @@ html:has(.ember) ::selection { background: #fc6c60; color: #190706; }
   --section-space: clamp(64px, 8vw, 110px);
   --content: min(1240px, calc(100% - 40px));
   --control: 56px;
+  --hairline: rgba(255, 236, 232, .1);
+  --surface: linear-gradient(165deg, rgba(24, 17, 20, .95), rgba(12, 9, 11, .95));
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, .05), 0 24px 48px -36px rgba(0, 0, 0, .9);
+  --radius-panel: 28px;
+  --radius-card: 22px;
+  --radius-frame: 18px;
+  --radius-tile: 14px;
   --outline: 1.5px solid rgba(255, 255, 255, .25);
   width: 100%;
   overflow-x: clip;
@@ -54,6 +61,14 @@ html:has(.ember) ::selection { background: #fc6c60; color: #190706; }
 
 /* Every button presses in slightly. `scale` leaves hover and magnet transforms alone. */
 .ember :is(.btn, .icon-btn, .hx-primary, .hx-secondary, .cx-primary, .cx-copy, .nav-cta, .pr-ghost, .pj-live, .cs-ghost, .ab-flip, .ft-top):active { scale: .96; }
+
+/* A coral light follows the pointer across cards. CardLight.tsx sets --mx and --my. */
+.lit { position: relative; isolation: isolate; }
+.lit::before { position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 106, 85, .13), transparent 60%); content: ''; opacity: 0; pointer-events: none; transition: opacity .4s; }
+@media (hover: hover) {
+  .lit:hover::before { opacity: 1; }
+  .lit:hover { border-color: rgba(255, 106, 85, .45); }
+}
 
 /* Fallback panel for missing screenshots */
 .shot-missing { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(circle at 50% 45%, rgba(255, 79, 90, .28), transparent 60%), repeating-linear-gradient(0deg, rgba(255, 236, 232, .04) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(255, 236, 232, .04) 0 1px, transparent 1px 28px), #120c10; }

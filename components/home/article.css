@@ -1,0 +1,16 @@
+/* Article page: reuses the case study frame with a reading column */
+.ar .cs-hero h1 { max-width: 22ch; font-size: clamp(2.2rem, 4.6vw, 4.2rem); line-height: 1.08; }
+.ar-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 26px; color: var(--muted); font-size: .9rem; animation: rise .9s .15s var(--ease) both; }
+.ar-meta li { display: inline-flex; align-items: center; gap: 8px; }
+.ar-meta svg { color: var(--coral); }
+.ar-grid { display: grid; grid-template-columns: minmax(280px, .8fr) minmax(0, 1.6fr); align-items: start; gap: clamp(28px, 5vw, 80px); padding-bottom: var(--section-space); }
+.ar-cover { position: sticky; top: 110px; overflow: hidden; border: 1px solid rgba(255, 106, 85, .35); border-radius: var(--radius-card); box-shadow: 0 40px 90px -50px rgba(255, 79, 110, .7); }
+.ar-cover .bl-art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; }
+.ar-body { display: flex; max-width: 68ch; flex-direction: column; align-items: flex-start; gap: 24px; }
+.ar-body p { color: #e3dbd9; font-size: 1.1rem; line-height: 1.8; }
+.ar-body p:first-child { color: var(--text); font-size: 1.28rem; line-height: 1.65; }
+
+@media (max-width: 860px) {
+  .ar-grid { grid-template-columns: 1fr; }
+  .ar-cover { position: static; }
+}

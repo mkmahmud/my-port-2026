@@ -10,7 +10,7 @@
 .fp h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Shared card anatomy */
-.fp-frame { --tx: 0deg; --ty: 0deg; overflow: hidden; border: 1px solid rgba(255, 236, 232, .12); border-radius: 18px; background: #120d10; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .95); transform: rotateY(var(--tx)) rotateX(var(--ty)); transition: transform .5s var(--ease), border-color .4s, box-shadow .4s; }
+.fp-frame { --tx: 0deg; --ty: 0deg; overflow: hidden; border: 1px solid var(--hairline); border-radius: var(--radius-frame); background: #120d10; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .95); transform: rotateY(var(--tx)) rotateX(var(--ty)); transition: transform .5s var(--ease), border-color .4s, box-shadow .4s; }
 .fp-bar { display: flex; height: 34px; align-items: center; gap: 7px; padding: 0 14px; border-bottom: 1px solid rgba(255, 236, 232, .08); background: linear-gradient(180deg, #1d1519, #150f12); }
 .fp-bar i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 236, 232, .18); }
 .fp-bar i:first-child { background: #ff6a55; }
@@ -21,7 +21,7 @@
 .fp-sum { display: -webkit-box; overflow: hidden; color: var(--muted); font-size: .94rem; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .fp-caption ul, .fp-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .fp-caption li, .fp-tags li { padding: 6px 12px; border: 1px solid rgba(255, 106, 85, .26); border-radius: 999px; background: rgba(255, 106, 85, .07); color: #ffd9d3; font-size: .76rem; font-weight: 600; }
-.fp-card.is-loading { min-height: 320px; border-radius: 18px; background: #15101a; animation: pulse 1.6s ease-in-out infinite; }
+.fp-card.is-loading { min-height: 320px; border-radius: var(--radius-frame); background: #15101a; animation: pulse 1.6s ease-in-out infinite; }
 
 /* Default and mobile: a swipeable row */
 .fp-deck { display: flex; gap: 18px; overflow-x: auto; margin-top: 36px; padding: 10px max(20px, calc((100% - 1240px) / 2)) 24px; scroll-snap-type: x mandatory; scrollbar-width: none; }

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { connectDB } from "@/lib/db";
+import { BLOG_POSTS } from "@/lib/posts";
 import { slugify } from "@/lib/utils";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -81,6 +82,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...BLOG_POSTS.map((post) => ({
+      url: `${baseUrl}/blogs/${post.slug}`,
+      lastModified: new Date(`${post.date} UTC`),
+      changeFrequency: 'yearly' as const,
+      priority: 0.6,
+    })),
   ];
 
   try {

@@ -25,7 +25,7 @@ const PLANS = [
     price: 'Quote',
     unit: 'per project',
     blurb: 'A personalised full-stack and DevOps quote tailored to your goals, architecture, and timeline.',
-    features: [] as string[],
+    features: ['Web app, API, or AI feature builds', 'Scope and architecture planning', 'Docker and CI/CD setup', 'AWS deployment', 'Database design & optimization', 'Automated tests before launch'],
     cta: 'Get a quote',
     featured: false,
   },
@@ -41,7 +41,7 @@ export function PricingPlans() {
       </div>
       <ul className="pr-grid">
         {PLANS.map((plan) => (
-          <li key={plan.name} className={`pr-card ${plan.featured ? 'is-featured' : ''}`}>
+          <li key={plan.name} className={`pr-card lit ${plan.featured ? 'is-featured' : ''}`}>
             {plan.featured && <span className="pr-flag"><Sparkles size={14} aria-hidden="true" /> Dedicated engineer</span>}
             <h3>{plan.name}</h3>
             <p className="pr-price"><b>{plan.price}</b> <span>{plan.unit}</span></p>

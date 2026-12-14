@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Kaushan_Script, Poppins } from 'next/font/google';
 import { HomeNav } from './HomeNav';
 import { ClosingCta, HomeFooter } from './Closing';
+import { CardLight } from './CardLight';
 import { Reveal } from './Reveal';
 import './home.css';
 import './nav.css';
@@ -34,6 +35,7 @@ export function EmberShell({ children, cta = true }: { children: ReactNode; cta?
       </main>
       <HomeFooter />
       <Reveal />
+      <CardLight />
     </div>
   );
 }

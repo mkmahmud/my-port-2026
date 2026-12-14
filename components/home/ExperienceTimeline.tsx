@@ -23,7 +23,7 @@ export function ExperienceTimeline() {
           return (
             <li key={`${job.company}-${job.startDate}`} className={`ex-job ${job.current ? 'is-current' : ''}`}>
               <span className="ex-node" aria-hidden="true"><Briefcase size={15} /></span>
-              <div className="ex-card">
+              <div className="ex-card lit">
                 <p className="ex-date">{job.startDate} — {job.endDate}{job.current && <b>Now</b>}</p>
                 <h3>{job.role} <span>@ {job.company}</span></h3>
                 <p className="ex-where"><MapPin size={14} aria-hidden="true" /> {job.location}</p>
