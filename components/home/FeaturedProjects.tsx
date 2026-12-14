@@ -36,6 +36,13 @@ function toCard(project: Project): Card {
   };
 }
 
+/** Holds each card in focus for most of its scroll distance, then moves briskly to the next. */
+function settle(position: number) {
+  const card = Math.floor(position);
+  const t = Math.min(1, Math.max(0, (position - card - 0.25) / 0.5));
+  return card + t * t * (3 - 2 * t);
+}
+
 const pad = (value: number) => String(value).padStart(2, '0');
 
 function Shot({ card }: { card: Card }) {
@@ -86,7 +93,8 @@ export function FeaturedProjects() {
       const offset = index - position;
       const distance = Math.abs(offset);
       node.style.transform = `translate3d(calc(-50% + ${offset * 62}%), -50%, ${-distance * 220}px) rotateY(${offset * -32}deg)`;
-      node.style.opacity = String(Math.max(0, 1 - distance * 0.38));
+      // Neighbours stay solid and only dim, so overlapping cards never show through each other.
+      node.style.opacity = String(gsap.utils.clamp(0, 1, 2.6 - distance));
       node.style.zIndex = String(100 - Math.round(distance * 10));
       node.style.filter = `brightness(${Math.max(0.35, 1 - distance * 0.4)})`;
       node.classList.toggle('is-focus', distance < 0.5);
@@ -111,7 +119,7 @@ export function FeaturedProjects() {
         refreshPriority: 1,
         scrub: true,
         onUpdate: (self) => {
-          const position = self.progress * (cards.length - 1);
+          const position = settle(self.progress * (cards.length - 1));
           layout(position);
           setActive(Math.round(position));
           node.style.setProperty('--fp-progress', self.progress.toFixed(4));
