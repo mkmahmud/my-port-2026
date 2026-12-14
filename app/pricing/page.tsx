@@ -32,7 +32,7 @@ export default function PricingPage() {
   return (
     <>
       <EmberShell>
-        <PageHero crumb="Pricing" tag="Pricing" title={<>Ways to <span>Work Together.</span></>} sub="Hourly help, a dedicated monthly engineer, or a quote for a fixed project." />
+        <PageHero crumb="Pricing" tag="Work with me" title={<>Ways to <span>Work Together.</span></>} sub="Hourly help, a dedicated monthly engineer, or a quote for a fixed project." />
         <PricingPlans />
         <FaqSection />
       </EmberShell>

@@ -8,9 +8,9 @@ import '@/components/home/about.css';
 import '@/components/home/pages.css';
 
 export const metadata: Metadata = {
-  title: 'About Me — Full Stack DevOps Engineer',
+  title: 'About Me — Full Stack & DevOps Engineer',
   description:
-    'Learn more about Mahmudul Hasan (MK) — Full Stack DevOps Engineer based in Chattogram, Bangladesh. Technical background, skill competencies, and engineering journey.',
+    'Learn more about Mahmudul Hasan (MK) — Full Stack & DevOps Engineer based in Chattogram, Bangladesh. Technical background, skill competencies, and engineering journey.',
   keywords: [
     'About Mahmudul Hasan',
     'Full Stack DevOps Engineer Background',
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About Mahmudul Hasan — Full Stack DevOps Engineer',
+    title: 'About Mahmudul Hasan — Full Stack & DevOps Engineer',
     description:
       'Passionate about creating resilient digital systems, high-throughput APIs, and automated CI/CD cloud infrastructure.',
     url: '/about',
@@ -40,7 +40,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Mahmudul Hasan — Full Stack DevOps Engineer',
+    title: 'About Mahmudul Hasan — Full Stack & DevOps Engineer',
     description:
       'Passionate about creating resilient digital systems, high-throughput APIs, and automated CI/CD cloud infrastructure.',
     images: ['/images/og-image.png'],
@@ -84,8 +84,8 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <EmberShell>
-        <PageHero crumb="About" tag="About me" title={<>The Engineer Behind <span>the Pipelines.</span></>} sub="Full stack and DevOps engineer from Chattogram, building, containerising, and shipping production systems end to end." />
-        <AboutMe />
+        <PageHero crumb="About" tag="Profile" title={<>The Engineer Behind <span>the Pipelines.</span></>} sub="Full stack and DevOps engineer from Chattogram, building, containerising, and shipping production systems end to end." />
+        <AboutMe onAboutPage />
         <SkillsGrid />
         <ExperienceTimeline />
       </EmberShell>

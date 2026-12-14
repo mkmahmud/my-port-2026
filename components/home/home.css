@@ -15,6 +15,12 @@ html:has(.ember) ::selection { background: #fc6c60; color: #190706; }
   --muted: #b9afad;
   --line: rgba(255, 236, 232, .13);
   --ease: cubic-bezier(.16, 1, .3, 1);
+  --title-page: clamp(2.8rem, 6.4vw, 5.6rem);
+  --title-section: clamp(2.3rem, 3.7vw, 3.5rem);
+  --section-space: clamp(64px, 8vw, 110px);
+  --content: min(1240px, calc(100% - 40px));
+  --control: 56px;
+  --outline: 1.5px solid rgba(255, 255, 255, .25);
   width: 100%;
   overflow-x: clip;
   background: var(--ink);
@@ -22,7 +28,7 @@ html:has(.ember) ::selection { background: #fc6c60; color: #190706; }
   font-family: var(--font-display), system-ui, sans-serif;
 }
 .ember h1, .ember h2, .ember h3 { color: var(--text); font-family: inherit; text-wrap: balance; }
-.ember h2 { font-family: var(--font-title), cursive; font-size: clamp(1.9rem, 2.7vw, 2.8rem); font-style: normal; font-weight: 400; font-synthesis: none; letter-spacing: 0; line-height: 1.18; }
+.ember h2 { font-family: var(--font-title), cursive; font-size: var(--title-section); font-style: normal; font-weight: 400; font-synthesis: none; letter-spacing: 0; line-height: 1.18; }
 .ember em { color: var(--coral); font-style: normal; }
 .ember a:focus-visible, .ember button:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
 
@@ -41,10 +47,13 @@ html:has(.ember) ::selection { background: #fc6c60; color: #190706; }
 .text-link:hover svg { transform: translateX(4px); }
 
 /* Primary pill with arrow, shared by every page */
-.hx-primary { display: inline-flex; min-height: 56px; align-items: center; gap: 18px; padding: 0 9px 0 30px; border-radius: 999px; background: linear-gradient(90deg, #ff6a4d, #ff4f6e); box-shadow: 0 14px 34px -12px rgba(255, 79, 110, .8); color: #2a0707; font-size: 1rem; font-weight: 700; transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+.hx-primary { display: inline-flex; min-height: var(--control); align-items: center; gap: 18px; padding: 0 9px 0 30px; border-radius: 999px; background: linear-gradient(90deg, #ff6a4d, #ff4f6e); box-shadow: 0 14px 34px -12px rgba(255, 79, 110, .8); color: #2a0707; font-size: 1rem; font-weight: 700; transition: transform .35s var(--ease), box-shadow .35s var(--ease), scale .2s var(--ease); }
 .hx-primary span { display: grid; width: 36px; height: 36px; place-items: center; border-radius: 50%; background: #2a0d10; color: #ff8a7a; transition: transform .35s var(--ease); }
 .hx-primary:hover { box-shadow: 0 18px 40px -12px rgba(255, 79, 110, .95); transform: translateY(-2px); }
 .hx-primary:hover span { transform: translateX(3px); }
+
+/* Every button presses in slightly. `scale` leaves hover and magnet transforms alone. */
+.ember :is(.btn, .icon-btn, .hx-primary, .hx-secondary, .cx-primary, .cx-copy, .nav-cta, .pr-ghost, .pj-live, .cs-ghost, .ab-flip, .ft-top):active { scale: .96; }
 
 /* Fallback panel for missing screenshots */
 .shot-missing { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: radial-gradient(circle at 50% 45%, rgba(255, 79, 90, .28), transparent 60%), repeating-linear-gradient(0deg, rgba(255, 236, 232, .04) 0 1px, transparent 1px 28px), repeating-linear-gradient(90deg, rgba(255, 236, 232, .04) 0 1px, transparent 1px 28px), #120c10; }
@@ -54,11 +63,17 @@ html:has(.ember) ::selection { background: #fc6c60; color: #190706; }
 /* Section labels */
 .tag { display: inline-flex; align-items: center; gap: 12px; color: var(--coral); font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .tag::before { width: 30px; height: 2px; background: var(--coral); content: ''; }
-.tag-dot::before { width: 9px; height: 9px; border: 2px solid var(--coral); border-radius: 50%; background: #7d1d17; }
 
 @keyframes rise { from { opacity: .01; transform: translateY(22px); } }
+@keyframes reveal { from { opacity: 0; translate: 0 28px; } }
 @keyframes pulse { 50% { opacity: .55; } }
 
+/* Set by Reveal.tsx on blocks that start below the fold */
+[data-reveal="wait"] { opacity: 0; }
+[data-reveal="in"] { animation: reveal .8s var(--ease) backwards; animation-delay: calc(var(--reveal-order, 0) * 70ms); }
+@media print { [data-reveal="wait"] { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
+  [data-reveal="wait"] { opacity: 1; }
   .ember *, .ember *::before, .ember *::after { animation: none !important; transition: none !important; }
 }

@@ -1,7 +1,7 @@
 # Product
 
 ## What this is
-The personal portfolio of Mahmudul Hasan (MK), a Full Stack & DevOps Engineer in Dhaka, Bangladesh.
+The personal portfolio of Mahmudul Hasan (MK), a Full Stack & DevOps Engineer in Chattogram, Bangladesh.
 
 ## Audience
 Hiring managers, founders, and clients deciding whether to hire or contract him for web, backend, DevOps, or AI engineering work.

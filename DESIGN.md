@@ -1,32 +1,39 @@
 # Design
 
-Scope: the homepage (`app/page.tsx`, `components/home/`). Other routes still use the earlier cream and orange system.
+Scope: every route. Pages render inside `EmberShell` (`components/home/EmberShell.tsx`). The older cream and orange components in `components/sections/` are no longer rendered; a few still export data used by live pages.
 
 ## Theme
-Always-dark "ember" world: near-black space, dark ridgelines, and coral light. Source reference: `public/ChatGPT Image Nov 23, 2026, 10_31_10 PM.png`.
+Always-dark "ember" world: near-black space, dark ridgelines, and coral light.
 
-## Color tokens (`.ember` in `components/home/home.css`)
+## Tokens (`.ember` in `components/home/home.css`)
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#0C0C0C` | Page background |
-| `--plum` | `#180C18` | Tinted depth |
+| `--ink` | `#0a090a` | Page background |
 | `--panel` | `#141013` | Cards |
-| `--ember` | `#3C1818` | Glow and warm fills |
-| `--coral` | `#FC6C60` | Actions, emphasis, active states |
-| `--text` | `#F7F1EE` | Primary text |
-| `--muted` | `#B9AFAD` | Secondary text |
-| `--line` | `rgba(255,236,232,.13)` | Hairlines and card borders |
+| `--coral` | `#ff6a55` | Actions, emphasis, active states |
+| `--pink` | `#ff3d9a` | End of the title gradient |
+| `--text` / `--muted` | `#f7f1ee` / `#b9afad` | Primary / secondary text |
+| `--line` | `rgba(255, 236, 232, .13)` | Hairlines and card borders |
+| `--title-page` | 2.8 to 5.6rem | Page titles and the closing title |
+| `--title-section` | 2.3 to 3.5rem | Every section title |
+| `--section-space` | 64 to 110px | Space above and below a section |
+| `--content` | 1240px max | Content width |
+| `--control` | 56px | Main and outline button height |
+| `--outline` | 1.5px white at 25% | Outline button border |
+
+Use the tokens instead of setting these values in a section's own file.
 
 ## Type
-Manrope throughout. Headings are 750 to 800 weight with tight tracking. The hero's second line is coral.
+Poppins sets running text, the home hero, and project names (italic, 700 to 800). Kaushan Script sets page and section titles, with one phrase in the coral to pink gradient.
 
 ## Components
-Pill buttons and navigation, hairline cards with 10 to 14px radii, circular icon controls, coral rule labels above section headings.
-
-## Imagery
-- `public/images/home/portrait-matte.webp`: cleaned from `public/images/profile.png`.
-- `hero-ridge.webp` and `ribbon.webp`: rendered procedurally for this site.
-- Blog covers and the glass cube are drawn in code.
+- Main button: `.hx-primary`, a coral pill with a dark arrow disc. The navigation button is the 44px compact version.
+- Section label: `.tag`, a short coral line and uppercase text. A page label and the section label below it should differ.
+- Missing screenshots use `.shot-missing`. Never stand in another project's image.
 
 ## Motion
-Hero text rises once, tech chips drift, and the cube rotates. All of it stops under `prefers-reduced-motion`.
+- Easing is `--ease` everywhere.
+- The home hero plays once: disc, portrait, headline, wires, then tool chips.
+- `Reveal.tsx` raises blocks that start below the fold. Add a selector to its list to include a new block.
+- What I Do, Featured Projects, About, and Process have their own GSAP scroll scenes.
+- Animate `transform`, `translate`, `scale`, and `opacity` only. All motion stops under `prefers-reduced-motion`.

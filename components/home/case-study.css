@@ -1,7 +1,6 @@
 /* Project case study in the ember system */
 .cs { position: relative; }
-.cs-wrap { width: min(1200px, calc(100% - 40px)); margin-inline: auto; }
-.cs h2 { font-size: clamp(2.2rem, 3.4vw, 3.3rem); }
+.cs-wrap { width: var(--content); margin-inline: auto; }
 .cs h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 /* Hero */
@@ -18,7 +17,7 @@
 .cs-hero h1 { max-width: 15ch; margin-top: 26px; font-size: clamp(2.6rem, 6vw, 5.4rem); font-style: italic; font-weight: 800; letter-spacing: -.03em; line-height: 1.02; animation: rise .9s .05s var(--ease) both; }
 .cs-summary { max-width: 62ch; margin-top: 20px; color: #e3dbd9; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.65; animation: rise .9s .1s var(--ease) both; }
 .cs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 30px; animation: rise .9s .15s var(--ease) both; }
-.cs-ghost { display: inline-flex; min-height: 56px; align-items: center; gap: 10px; padding: 0 24px; border: 1.5px solid rgba(255, 255, 255, .3); border-radius: 999px; color: #fff; font-weight: 600; transition: border-color .25s, color .25s; }
+.cs-ghost { display: inline-flex; min-height: var(--control); align-items: center; gap: 10px; padding: 0 24px; border: var(--outline); border-radius: 999px; color: #fff; font-weight: 600; transition: border-color .25s, color .25s; }
 .cs-ghost:hover { border-color: #ff6a55; color: #ff6a55; }
 .cs-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin-top: clamp(36px, 5vw, 56px); border-block: 1px solid rgba(255, 236, 232, .1); animation: rise .9s .2s var(--ease) both; }
 .cs-facts div { display: flex; flex-direction: column; gap: 6px; padding: 18px 20px; }

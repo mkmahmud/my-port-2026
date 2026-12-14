@@ -33,11 +33,11 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "https://mkmahmud.dev"
   ),
   title: {
-    default: "Mahmudul Hasan — Full Stack DevOps Engineer",
+    default: "Mahmudul Hasan — Full Stack & DevOps Engineer",
     template: "%s | Mahmudul Hasan",
   },
   description:
-    "MK Mahmud (Mahmudul Hasan) is a Full Stack DevOps Engineer in Chattogram, Bangladesh, building production web apps, frontend experiences, backend APIs, AI systems, Docker deployments, and AWS CI/CD infrastructure.",
+    "MK Mahmud (Mahmudul Hasan) is a Full Stack & DevOps Engineer in Chattogram, Bangladesh, building production web apps, frontend experiences, backend APIs, AI systems, Docker deployments, and AWS CI/CD infrastructure.",
   keywords: [
     "MK Mahmud",
     "MK Mahmood",
@@ -77,23 +77,23 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://mkmahmud.dev",
     siteName: "Mahmudul Hasan — Portfolio",
-    title: "MK Mahmud — Full Stack DevOps Engineer",
+    title: "MK Mahmud — Full Stack & DevOps Engineer",
     description:
-      "Portfolio of MK Mahmud (Mahmudul Hasan), a Full Stack DevOps Engineer specializing in Next.js, FastAPI, Docker, AWS, and CI/CD.",
+      "Portfolio of MK Mahmud (Mahmudul Hasan), a Full Stack & DevOps Engineer specializing in Next.js, FastAPI, Docker, AWS, and CI/CD.",
     images: [
       {
         url: "/images/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Mahmudul Hasan — Full Stack DevOps Engineer",
+        alt: "Mahmudul Hasan — Full Stack & DevOps Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "MK Mahmud — Full Stack DevOps Engineer",
+    title: "MK Mahmud — Full Stack & DevOps Engineer",
     description:
-      "Portfolio of MK Mahmud (Mahmudul Hasan), a Full Stack DevOps Engineer specializing in Next.js, FastAPI, Docker, and AWS CI/CD.",
+      "Portfolio of MK Mahmud (Mahmudul Hasan), a Full Stack & DevOps Engineer specializing in Next.js, FastAPI, Docker, and AWS CI/CD.",
     images: ["/images/og-image.png"],
   },
   robots: {
@@ -116,7 +116,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     name: "Mahmudul Hasan",
     alternateName: ["MK", "MK Mahmud", "MK Mahmood", "Mahmudul Hasan"],
     url: "https://mkmahmud.dev",
-    jobTitle: "Full Stack DevOps Engineer",
+    jobTitle: "Full Stack & DevOps Engineer",
     worksFor: {
       "@type": "Organization",
       name: "Pen Global",

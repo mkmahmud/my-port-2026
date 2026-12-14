@@ -1,9 +1,8 @@
 /* Process as a CI/CD pipeline: a commit travels the track as Lenis scrolls */
-.pp { --pp: 0; position: relative; overflow: hidden; padding: clamp(72px, 9vw, 120px) 0; isolation: isolate; }
+.pp { --pp: 0; position: relative; overflow: hidden; padding: var(--section-space) 0; isolation: isolate; }
 .pp-glow { position: absolute; z-index: -1; top: 58%; left: 50%; width: min(1100px, 130vw); aspect-ratio: 2.6; background: radial-gradient(closest-side, rgba(255, 74, 70, .14), rgba(255, 61, 154, .04) 55%, transparent); transform: translate(-50%, -50%); }
-.pp-head { display: flex; width: min(1240px, calc(100% - 40px)); align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 auto clamp(28px, 4vw, 48px); }
+.pp-head { display: flex; width: var(--content); align-items: flex-end; justify-content: space-between; gap: 24px; margin: 0 auto clamp(28px, 4vw, 48px); }
 .pp-head > div:first-child { display: flex; flex-direction: column; gap: 14px; }
-.pp h2 { font-size: clamp(2.4rem, 3.8vw, 3.8rem); }
 .pp h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .pp-sub { max-width: 40ch; color: var(--muted); font-size: 1rem; line-height: 1.6; }
 
@@ -13,7 +12,7 @@
 .pp-status.is-done .pp-status-count { background: rgba(53, 208, 127, .14); color: #4fdc94; }
 
 /* Board */
-.pp-board { width: min(1240px, calc(100% - 40px)); margin: auto; }
+.pp-board { width: var(--content); margin: auto; }
 .pp-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 .pp-row-top { align-items: end; }
 .pp-row-bottom { align-items: start; }

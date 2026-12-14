@@ -60,7 +60,7 @@ export default function FAQPage() {
         name: 'Do you manage both frontend and backend development?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes, as a Full Stack DevOps Engineer, I engineer high-performance frontend interfaces with Tailwind and Shadcn, robust REST/GraphQL APIs, database architectures, and cloud deployments.',
+          text: 'Yes, as a Full Stack & DevOps Engineer, I engineer high-performance frontend interfaces with Tailwind and Shadcn, robust REST/GraphQL APIs, database architectures, and cloud deployments.',
         },
       },
       {

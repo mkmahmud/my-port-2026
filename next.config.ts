@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Dev only: allow live reload through Cloudflare quick tunnels
+  allowedDevOrigins: ["*.trycloudflare.com"],
   images: {
     dangerouslyAllowSVG: true,
     remotePatterns: [

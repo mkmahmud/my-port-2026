@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight, Send } from 'lucide-react';
@@ -59,7 +60,7 @@ export function HomeHero() {
         <svg className="hx-wires" viewBox="0 0 1000 430" aria-hidden="true">
           {CHIPS.map((chip, index) => (
             <g key={chip.name}>
-              <path id={`wire-${chip.name}`} d={chip.wire} />
+              <path id={`wire-${chip.name}`} d={chip.wire} pathLength={1} style={{ '--i': index } as CSSProperties} />
               <circle r="3.2" className="hx-packet">
                 <animateMotion dur="2.8s" begin={`${index * 0.7}s`} repeatCount="indefinite">
                   <mpath href={`#wire-${chip.name}`} />
@@ -77,11 +78,11 @@ export function HomeHero() {
             sizes="(max-width: 700px) 92vw, 560px"
           />
         </div>
-        {CHIPS.map((chip) => (
+        {CHIPS.map((chip, index) => (
           <span
             key={chip.name}
             className={`hx-chip hx-chip-${chip.name}`}
-            style={{ left: `${chip.x / 10}%`, top: `${(chip.y / 430) * 100}%` }}
+            style={{ left: `${chip.x / 10}%`, top: `${(chip.y / 430) * 100}%`, '--i': index } as CSSProperties}
           >
             {chip.name === 'aws' ? (
               <svg className="hx-aws" viewBox="0 0 24 24" aria-label="AWS" role="img">

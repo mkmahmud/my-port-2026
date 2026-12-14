@@ -19,7 +19,7 @@ export function ServicesBento() {
   return (
     <section className="sv" aria-labelledby="sv-title">
       <div className="sv-head">
-        <p className="tag">Services</p>
+        <p className="tag">Capabilities</p>
         <h2 id="sv-title">What I <span>Build.</span></h2>
         <p>Five ways I help teams ship, from the first commit to a monitored production deploy.</p>
       </div>

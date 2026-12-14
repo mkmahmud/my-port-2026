@@ -66,7 +66,7 @@ export default function BlogsPage() {
       />
       <EmberShell>
         <PageHero crumb="Blog" tag="From my blog" title={<>Insights <span>&amp; Articles.</span></>} sub="Notes on DevOps, backend architecture, and shipping AI features to production. Pick an article to read it here." />
-        <div className="pg-band"><BlogList reader bare /></div>
+        <BlogList reader bare />
       </EmberShell>
     </>
   );

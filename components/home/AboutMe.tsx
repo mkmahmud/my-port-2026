@@ -98,7 +98,8 @@ function Badge() {
   );
 }
 
-export function AboutMe() {
+/** `onAboutPage` swaps the closing link, which would otherwise point at the current page. */
+export function AboutMe({ onAboutPage = false }: { onAboutPage?: boolean }) {
   const section = useRef<HTMLElement>(null);
   const words = BIO.split(' ');
   const [current] = EXPERIENCE;
@@ -155,7 +156,7 @@ export function AboutMe() {
         <Badge />
 
         <div className="ab-story">
-          <p className="tag tag-dot">About me</p>
+          <p className="tag">About me</p>
           <h2 id="ab-title">Hi, I&apos;m <span>Mahmudul Hasan</span></h2>
           <p className="ab-bio" aria-label={BIO}>
             {words.map((word, index) => <span key={index} aria-hidden="true">{word} </span>)}
@@ -183,7 +184,7 @@ export function AboutMe() {
             ))}
           </dl>
 
-          <Link href="/about" className="text-link">More about me <ArrowRight size={15} /></Link>
+          <Link href={onAboutPage ? '/contact' : '/about'} className="text-link">{onAboutPage ? 'Get in touch' : 'More about me'} <ArrowRight size={15} /></Link>
         </div>
       </div>
     </section>

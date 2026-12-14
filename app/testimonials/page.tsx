@@ -93,7 +93,7 @@ export default function TestimonialsPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <EmberShell>
-        <PageHero crumb="Testimonials" tag="Testimonials" title={<>Kind Words From <span>Kind People.</span></>} sub="What founders and teams say after shipping with me." />
+        <PageHero crumb="Testimonials" tag="Client feedback" title={<>Kind Words From <span>Kind People.</span></>} sub="What founders and teams say after shipping with me." />
         <TestimonialDeck />
       </EmberShell>
     </>

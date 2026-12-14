@@ -1,8 +1,7 @@
 /* Blog: an editorial list with a cover that follows the cursor */
-.bl { position: relative; width: min(1240px, calc(100% - 40px)); margin: auto; padding: clamp(72px, 9vw, 120px) 0 clamp(56px, 7vw, 90px); }
+.bl { position: relative; width: var(--content); margin: auto; padding: var(--section-space) 0; }
 .bl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(24px, 3vw, 40px); }
 .bl-head > div { display: flex; flex-direction: column; gap: 14px; }
-.bl h2 { font-size: clamp(2.4rem, 3.8vw, 3.8rem); }
 .bl h2 span { padding-right: .1em; background: linear-gradient(90deg, #ff6a4d, #ff5465 55%, #ff3d9a); -webkit-background-clip: text; background-clip: text; color: transparent; }
 
 .bl-list { position: relative; border-top: 1px solid rgba(255, 236, 232, .1); }
@@ -43,7 +42,7 @@
   .bl-num { display: none; }
   .bl-main { grid-area: main; }
   .bl-main strong { font-size: 1.02rem; }
-  .bl-meta { grid-area: meta; flex-direction: row; align-items: center; gap: 8px; font-size: .76rem; }
+  .bl-meta { grid-area: meta; flex-direction: row; align-items: center; gap: 8px; font-size: .76rem; white-space: nowrap; }
   .bl-meta span + span::before { margin-right: 8px; content: "·"; }
   .bl-go { grid-area: go; width: 40px; height: 40px; }
 }

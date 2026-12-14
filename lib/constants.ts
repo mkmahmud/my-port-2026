@@ -2,9 +2,9 @@ import { SiteConfig, NavLink, SkillCategory, ExperienceEntry, EducationEntry, Pr
 
 export const SITE_CONFIG: SiteConfig = {
   name: 'Mahmudul Hasan',
-  role: 'Full Stack DevOps Engineer',
+  role: 'Full Stack & DevOps Engineer',
   tagline: 'Building, containerizing, and automating production systems from database to cloud deployment.',
-  description: 'Full Stack DevOps Engineer based in Chattogram, Bangladesh. Specializing in TypeScript, React/Next.js, Python/FastAPI, PostgreSQL, Docker, and AWS cloud infrastructure.',
+  description: 'Full Stack & DevOps Engineer based in Chattogram, Bangladesh. Specializing in TypeScript, React/Next.js, Python/FastAPI, PostgreSQL, Docker, and AWS cloud infrastructure.',
   location: 'Chattogram, Bangladesh',
   email: 'mkmahmud.dev@gmail.com',
   phone: '+880 17415-03127',

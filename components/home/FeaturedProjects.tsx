@@ -18,7 +18,7 @@ type Card = {
   category: string;
   summary: string;
   tags: string[];
-  image: string;
+  image?: string;
   live?: string;
 };
 
@@ -31,7 +31,7 @@ function toCard(project: Project): Card {
     category: (project.category || project.projectCategory || [])[0] || 'Project',
     summary: project.description || overview || '',
     tags: (project.techStack || project.Technologies || []).slice(0, 4),
-    image: project.thumbnailUrl || project.gellaryImages?.[0] || project.images?.[0] || '/images/projects/codex-edumine.svg',
+    image: project.thumbnailUrl || project.gellaryImages?.[0] || project.images?.[0],
     live: project.liveUrl || project.liveSite,
   };
 }
@@ -40,12 +40,12 @@ const pad = (value: number) => String(value).padStart(2, '0');
 
 function Shot({ card }: { card: Card }) {
   const [failed, setFailed] = useState(false);
-  if (failed) {
+  if (failed || !card.image) {
     return (
-      <div className="fp-shot is-missing">
+      <div className="fp-shot"><div className="shot-missing">
         <span>{card.title.trim().split(/\s+/).slice(0, 2).map((word) => word[0]).join('')}</span>
         <small>Preview coming soon</small>
-      </div>
+      </div></div>
     );
   }
   return (

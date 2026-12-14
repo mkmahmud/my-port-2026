@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import Link from 'next/link';
+import { ChevronRight, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { EmberShell } from '@/components/home/EmberShell';
 import { ContactForm } from '@/components/home/ContactForm';
 import { FaqSection } from '@/components/home/FaqSection';
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: '/contact' },
   openGraph: {
-    title: 'Contact & Hire Mahmudul Hasan — Full Stack DevOps Engineer',
+    title: 'Contact & Hire Mahmudul Hasan — Full Stack & DevOps Engineer',
     description: 'Have a production app or cloud infrastructure to build? Get in touch today for consulting or development inquiries.',
     url: '/contact',
     type: 'website',
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact & Hire Mahmudul Hasan — Full Stack DevOps Engineer',
+    title: 'Contact & Hire Mahmudul Hasan — Full Stack & DevOps Engineer',
     description: 'Have a production app or cloud infrastructure to build? Get in touch today for consulting or development inquiries.',
     images: ['/images/og-image.png'],
   },
@@ -46,7 +47,7 @@ export default function ContactPage() {
       '@type': 'Person',
       name: 'Mahmudul Hasan',
       email: SITE_CONFIG.email,
-      jobTitle: 'Full Stack DevOps Engineer',
+      jobTitle: 'Full Stack & DevOps Engineer',
       url: 'https://mkmahmud.dev',
       address: { '@type': 'PostalAddress', addressLocality: 'Chattogram', addressCountry: 'BD' },
     },
@@ -59,6 +60,11 @@ export default function ContactPage() {
       <section className="ct" aria-labelledby="ct-title">
         <span className="ct-glow" aria-hidden="true" />
         <header className="ct-head">
+          <nav className="pg-crumb" aria-label="Breadcrumb">
+            <Link href="/">Home</Link>
+            <ChevronRight size={14} aria-hidden="true" />
+            <span aria-current="page">Contact</span>
+          </nav>
           <p className="tag">Contact</p>
           <h1 id="ct-title">Let&apos;s Talk About Your <span>Next Project.</span></h1>
           <p>Share a few details and I&apos;ll get back to you by email. Every message is saved and read.</p>
